@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan ASAS 1 Bahasa Indonesia Kelas 8 SMP — Kab. Sleman T.A. 2026/2027 by @Proyek</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --border-main: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-container {
+      width: 96%;
+      max-width: 1120px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Wacana bacaan 5-8 paragraf */
+    .stimulus-box {
+      background-color: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 6px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .stimulus-box p {
+      margin-bottom: 0.95rem;
+      text-align: justify;
+      color: #0f172a;
+    }
+
+    .stimulus-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Kartu Opsi Jawaban Vertikal Penuh */
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      width: 100%;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.65rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .option-card:hover {
+      border-color: #2563eb;
+      background-color: #f8fafc;
+    }
+
+    .option-card.selected {
+      border-color: #1d4ed8;
+      background-color: #eff6ff;
+      box-shadow: 0 0 0 1px #1d4ed8;
+    }
+
+    .option-card.correct-highlight {
+      border-color: #15803d !important;
+      background-color: #f0fdf4 !important;
+    }
+
+    .option-card.wrong-highlight {
+      border-color: #b91c1c !important;
+      background-color: #fef2f2 !important;
+    }
+
+    .option-card input[type="radio"],
+    .option-card input[type="checkbox"] {
+      width: 1.3rem;
+      height: 1.3rem;
+      margin-top: 0.25rem;
+      accent-color: #1d4ed8;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Tabel Benar-Salah */
+    .bs-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .bs-table th {
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+      text-align: left;
+    }
+
+    .bs-table th.center-col,
+    .bs-table td.center-col {
+      text-align: center;
+      width: 105px;
+    }
+
+    .bs-table td {
+      padding: 0.85rem 1rem;
+      border-top: 1.5px solid #cbd5e1;
+      vertical-align: middle;
+    }
+
+    .bs-table tr.row-correct td {
+      background-color: #f0fdf4;
+    }
+
+    .bs-table tr.row-wrong td {
+      background-color: #fef2f2;
+    }
+
+    .bs-radio-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.75rem;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #f8fafc;
+      min-width: 82px;
+    }
+
+    .bs-radio-label:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .bs-radio-label input {
+      width: 1.15rem;
+      height: 1.15rem;
+      accent-color: #1d4ed8;
+    }
+
+    /* Kartu Visual Iklan / Poster / Infografik */
+    .visual-poster-card {
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin: 1.1rem 0;
+      border: 2.5px solid #1e293b;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Navigasi Nomor Soal */
+    .nav-pill {
+      min-width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .nav-pill:hover {
+      border-color: #1d4ed8;
+      background: #eff6ff;
+    }
+
+    .nav-pill.answered {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+
+    .nav-pill.graded-correct {
+      background-color: #15803d;
+      color: #ffffff;
+      border-color: #15803d;
+    }
+
+    .nav-pill.graded-wrong {
+      background-color: #b91c1c;
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    /* Modal Konfirmasi Kustom (Tanpa alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Mode Cetak A4 */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 14mm 14mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11.5pt !important;
+        line-height: 1.5 !important;
+      }
+
+      .app-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .question-card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 14pt !important;
+        padding: 12pt !important;
+      }
+
+      .stimulus-box {
+        background: #ffffff !important;
+        border: 1px solid #94a3b8 !important;
+        border-left: 4px solid #000000 !important;
+        padding: 8pt 10pt !important;
+      }
+
+      .option-card {
+        border: 1px solid #94a3b8 !important;
+        padding: 5pt 8pt !important;
+        margin-bottom: 4pt !important;
+      }
+
+      .visual-poster-card {
+        box-shadow: none !important;
+        border: 1.5px solid #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bilah Navigasi Atas Lengket -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-md border-b border-slate-700 no-print">
+    <div class="app-container py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="bg-amber-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-sm tracking-wide">
+          ASAS 1 • 2026/2027
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Bahasa Indonesia Kelas 8 SMP — ala Pak @proyek</h1>
+          <p class="text-xs text-slate-300">Kurikulum Merdeka • Bab 1–3 • 50 Soal Standar Kisi-Kisi</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="progress-badge" class="bg-slate-800 border border-slate-600 text-amber-300 font-semibold px-3 py-1.5 rounded-lg text-sm">
+          Terjawab: 0 / 50
+        </span>
+        <button type="button" onclick="toggleNavDrawer()" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3.5 py-2 rounded-lg text-sm transition">
+          Peta Nomor (1–50)
+        </button>
+        <button type="button" onclick="gradeAllQuestions()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-lg text-sm shadow transition">
+          Selesai &amp; Koreksi Semua
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel Peta Nomor Soal (Bisa dibuka/tutup tanpa menyembunyikan daftar soal vertikal) -->
+    <div id="nav-drawer" class="hidden bg-slate-800 border-t border-slate-700 py-3">
+      <div class="app-container">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-300">
+          <span>Klik nomor untuk melompat langsung ke soal tersebut:</span>
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white inline-block"></span> Belum</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-blue-800 inline-block"></span> Terisi</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-green-700 inline-block"></span> Benar</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-red-700 inline-block"></span> Salah/Kurang</span>
+          </div>
+        </div>
+        <div id="nav-grid" class="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto p-1"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama -->
+  <main class="app-container py-6">
+
+    <!-- Kop Identitas Paket Soal -->
+    <section class="bg-white border-2 border-slate-300 rounded-2xl p-6 mb-6 shadow-sm">
+      <div class="border-b-2 border-slate-900 pb-4 mb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-blue-800 mb-1">
+            Pak Proyek 08986886061 BUKAN GURU SMP
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+            LATIHAN ASESMEN SUMATIF AKHIR SEMESTER (ASAS) 1
+          </h2>
+          <p class="text-slate-700 font-medium mt-1">
+            Mata Pelajaran: <strong>Bahasa Indonesia</strong> &nbsp;|&nbsp; Kelas: <strong>VIII (Delapan)</strong> &nbsp;|&nbsp; Tahun Ajaran: <strong>2026/2027</strong>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+            Cetak / Simpan PDF (A4)
+          </button>
+          <button type="button" onclick="openResetModal()" class="bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300 font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+            Reset Jawaban
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
+        <div>
+          <span class="font-bold text-slate-900 block">Cakupan Materi (Bab 1–3):</span>
+          <span class="text-slate-700">1. Teks Laporan Hasil Observasi (No. 1–18)<br>2. Iklan, Slogan, dan Poster (No. 19–38)<br>3. Artikel Ilmiah Populer (No. 39–50)</span>
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 block">Bentuk Soal (50 Butir):</span>
+          <span class="text-slate-700">• Pilihan Ganda Biasa (PG): 35 soal<br>• Pilihan Ganda Kompleks (PGK): 11 soal<br>• Benar-Salah (B-S): 4 soal (No. 2, 48, 49, 50)</span>
+        </div>
+        <div>
+          <span class="font-bold text-slate-900 block">Petunjuk Pengerjaan:</span>
+          <span class="text-slate-700">Bacalah wacana setiap nomor dengan saksama. Gunakan tombol <em>"Cek Jawaban Soal Ini"</em> untuk latihan mandiri atau <em>"Selesai &amp; Koreksi Semua"</em> di akhir halaman.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Hasil Akhir & Rekapitulasi (Muncul setelah dikoreksi semua) -->
+    <section id="summary-panel" class="hidden bg-white border-2 border-blue-800 rounded-2xl p-6 mb-8 shadow-md">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5 mb-5">
+        <div>
+          <span class="inline-block bg-blue-100 text-blue-900 font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-2">
+            Hasil Evaluasi Akhir ASAS 1
+          </span>
+          <h3 class="text-2xl font-extrabold text-slate-900">Rekapitulasi Skor &amp; Analisis Kisi-Kisi</h3>
+          <p id="summary-predicate" class="text-slate-700 mt-1 font-medium"></p>
+        </div>
+        <div class="bg-slate-900 text-white rounded-2xl px-6 py-4 text-center min-w-[180px]">
+          <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Nilai Akhir (Skala 100)</div>
+          <div id="final-score-value" class="text-4xl font-extrabold text-amber-400 mt-1">0</div>
+          <div id="final-raw-count" class="text-xs text-slate-300 mt-1">0 dari 50 soal tepat</div>
+        </div>
+      </div>
+
+      <!-- Rekapitulasi Per Bab -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="chapter-breakdown"></div>
+
+      <!-- Analisis Indikator Kisi-Kisi -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-4">
+          <h4 class="font-bold text-emerald-900 mb-2">Indikator Kisi-Kisi yang Sudah Dikuasai</h4>
+          <ul id="mastered-list" class="list-disc pl-5 text-sm text-emerald-950 space-y-1 max-h-56 overflow-y-auto"></ul>
+        </div>
+        <div class="bg-amber-50 border border-amber-300 rounded-xl p-4">
+          <h4 class="font-bold text-amber-900 mb-2">Indikator Kisi-Kisi yang Perlu Dipelajari Lagi</h4>
+          <ul id="review-list" class="list-disc pl-5 text-sm text-amber-950 space-y-1 max-h-56 overflow-y-auto"></ul>
+        </div>
+      </div>
+
+      <!-- Peta Hasil 1-50 -->
+      <div>
+        <h4 class="font-bold text-slate-900 mb-2 text-sm">Peta Ketepatan Jawaban per Nomor (Klik untuk menuju soal):</h4>
+        <div id="summary-grid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- Daftar 50 Soal Vertikal -->
+    <div id="questions-container" class="space-y-8"></div>
+
+    <!-- Tombol Aksi Bawah -->
+    <section class="bg-white border-2 border-slate-300 rounded-2xl p-6 mt-8 mb-10 shadow-sm text-center no-print">
+      <h3 class="text-xl font-bold text-slate-900 mb-2">Sudah Selesai Mengerjakan Seluruh 50 Soal?</h3>
+      <p class="text-slate-600 mb-5">Klik tombol di bawah ini untuk menghitung nilai akhir (skala 0–100), melihat analisis penguasaan kisi-kisi, dan membuka seluruh pembahasan mendalam.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" onclick="gradeAllQuestions()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-7 py-3.5 rounded-xl text-base shadow-md transition">
+          Selesai &amp; Koreksi Semua (50 Soal)
+        </button>
+        <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3.5 rounded-xl text-base transition">
+          Cetak / Simpan PDF (A4)
+        </button>
+        <button type="button" onclick="openResetModal()" class="bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold px-6 py-3.5 rounded-xl text-base transition">
+          Reset Semua Jawaban
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div id="reset-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border-2 border-slate-300 shadow-xl">
+      <h3 id="reset-modal-title" class="text-xl font-extrabold text-slate-900 mb-2">Konfirmasi Reset Jawaban</h3>
+      <p class="text-slate-700 mb-6">Semua pilihan jawaban dan status koreksi pada 50 soal akan dihapus sehingga Anda dapat mengulang latihan dari awal. Lanjutkan?</p>
+      <div class="flex justify-end gap-3">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-100">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetAll()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 font-bold text-white">
+          Ya, Reset Semua
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-semibold no-print"></div>
+
+<script>
+/**
+ * BANK DATA 50 SOAL LATIHAN ASAS 1 BAHASA INDONESIA KELAS 8 SMP
+ * Kabupaten Sleman, Daerah Istimewa Yogyakarta — Tahun Ajaran 2026/2027
+ * 100% Wacana Baru (5-8 Paragraf per Soal), Pemetaan Ketat 50 Indikator Kisi-Kisi
+ */
+const QUESTIONS_DATA = [
+  // =========================================================================
+  // BAB 1: TEKS LAPORAN HASIL OBSERVASI (NO. 1 - 18)
+  // =========================================================================
+  {
+    num: 1,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menjelaskan hal yang dilaporkan dalam kutipan teks laporan hasil observasi (LHO).",
+    passageTitle: "Ekosistem Embung Tambakboyo di Condongcatur, Sleman",
+    paragraphs: [
+      "Embung Tambakboyo merupakan waduk buatan seluas kurang lebih 7,8 hektare yang terletak di Kalurahan Condongcatur, Kapanewon Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta. Kawasan perairan ini dibangun untuk menampung air hujan sekaligus berfungsi sebagai daerah resapan air tanah bagi wilayah perkotaan Yogyakarta bagian utara.",
+      "Berdasarkan pengamatan lapangan pada pagi hari pukul 06.30 hingga 08.30 WIB, kondisi air embung tampak jernih kehijauan dengan riak kecil akibat tiupan angin dari arah lereng Merapi. Di sepanjang tanggul batu yang mengelilingi waduk, terdapat jalur pejalan kaki berbahan konblok selebar tiga meter yang dimanfaatkan warga untuk berolahraga ringan.",
+      "Keanekaragaman hayati di sekitar Embung Tambakboyo tergolong cukup terjaga meskipun berada di tengah kawasan permukiman padat. Pada zona tepian berair dangkal, tumbuh rumpun eceng gondok dalam jumlah terkendali, teratai air, serta semak gelagah yang menjadi tempat berlindung ikan nila, wader pari, dan gabus.",
+      "Selain biota air, kawasan ini juga menjadi habitat persinggahan berbagai jenis burung air dan burung pemakan serangga. Pengamat mencatat kehadiran burung kuntul kerbau yang bertengger di dahan pohon trembesi sisi timur serta burung cekakak sungai yang sesekali menukik menyambar ikan kecil di permukaan air.",
+      "Pada sisi sosial, keberadaan Embung Tambakboyo turut menggerakkan ekonomi warga sekitar melalui deretan warung sarapan tradisional di pintu masuk sebelah selatan. Pengunjung yang datang tidak hanya berasal dari warga sekitar Condongcatur, tetapi juga pelajar dan mahasiswa yang melakukan pengamatan lingkungan maupun olahraga pagi.",
+      "Untuk menjaga kebersihan kawasan, pengelola bersama komunitas peduli sungai menyediakan tempat sampah terpilah setiap jarak lima puluh meter di sepanjang lintasan joging. Papan imbauan larangan membuang limbah rumah tangga dan menangkap ikan menggunakan setrum juga terpasang jelas di beberapa titik strategis."
+    ],
+    question: "Hal utama yang dilaporkan dalam teks laporan hasil observasi tersebut adalah ....",
+    options: [
+      "kondisi fisik, keanekaragaman hayati, serta fungsi sosial-lingkungan Embung Tambakboyo di Sleman",
+      "sejarah pembebasan lahan dan biaya pembangunan konstruksi Embung Tambakboyo sejak awal berdiri",
+      "daftar harga makanan tradisional yang dijual para pedagang di pintu selatan Embung Tambakboyo",
+      "persaingan antarjenis ikan predator yang mengancam populasi burung kuntul di Embung Tambakboyo"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Teks LHO tersebut memaparkan secara menyeluruh kondisi fisik perairan dan tanggul (paragraf 1–2), flora dan fauna penghuni embung (paragraf 3–4), serta manfaat sosial dan upaya pengelolaan kebersihan kawasan Embung Tambakboyo (paragraf 5–6). Opsi B tidak dibahas (tidak ada rincian biaya pembangunan), opsi C terlalu sempit dan tidak memuat daftar harga, sedangkan opsi D keliru karena teks tidak membahas persaingan ikan predator."
+  },
+  {
+    num: 2,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "BS",
+    indicator: "Menentukan pernyataan benar/salah berdasarkan teks LHO yang disajikan.",
+    passageTitle: "Pengamatan Angkutan Pelajar Trans Jogja Jalur Utara Sleman",
+    paragraphs: [
+      "Layanan bus perkotaan Trans Jogja jalur utara yang melintasi koridor Jalan Kaliurang hingga Terminal Pakem menjadi salah satu moda transportasi andalan pelajar SMP dan SMA di Kabupaten Sleman. Pengamatan dilakukan pada hari sekolah pukul 06.15 sampai 07.15 WIB di tiga halte transit utama.",
+      "Armada bus berukuran sedang tersebut didominasi warna hijau dan kuning dengan kapasitas total sekitar 40 penumpang, terdiri atas 20 tempat duduk dan 20 ruang berdiri berpegangan tangan. Setiap unit bus dilengkapi pendingin udara, kamera pengawas, serta layar informasi digital yang menampilkan nama halte berikutnya.",
+      "Pada jam keberangkatan sekolah, tingkat keterisian penumpang mencapai 85 hingga 95 persen dari kapasitas maksimal. Sekitar enam puluh persen penumpang pada rentang waktu tersebut merupakan pelajar berseragam sekolah yang membawa tas punggung di bagian depan tubuh agar tidak mengganggu penumpang lain.",
+      "Sistem pembayaran tiket di seluruh halte transit telah menggunakan kartu uang elektronik maupun pemindaian kode QRIS sehingga proses naik turun penumpang berlangsung rata-rata hanya 25 detik per halte. Petugas halte berseragam biru tampak sigap membantu penumpang lanjut usia dan pelajar yang baru pertama kali menggunakan layanan.",
+      "Selama perjalanan dari Halte Kentungan menuju Pakem, bus melaju dengan kecepatan stabil antara 35 hingga 45 kilometer per jam di jalur arteri yang cukup padat. Kedisiplinan pengemudi dalam berhenti tepat di zona aman halte membuat arus lalu lintas di belakang bus tetap mengalir tertib."
+    ],
+    question: "Berdasarkan teks laporan hasil observasi di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    statements: [
+      { text: "Kapasitas tempat duduk pada armada bus Trans Jogja yang diamati lebih banyak daripada kapasitas penumpang berdiri.", answer: "Salah" },
+      { text: "Sebagian besar penumpang bus pada pukul 06.15–07.15 WIB adalah pelajar berseragam sekolah.", answer: "Benar" },
+      { text: "Transaksi pembayaran tiket di halte transit sudah menerapkan sistem nontunai menggunakan kartu elektronik atau QRIS.", answer: "Benar" },
+      { text: "Waktu berhenti bus di setiap halte transit memakan waktu lebih dari dua menit karena antrean pembayaran tunai.", answer: "Salah" }
+    ],
+    explanation: "<strong>Kunci Jawaban: Salah – Benar – Benar – Salah</strong><br>• <strong>Pernyataan 1 (Salah):</strong> Paragraf 2 menyebutkan terdapat 20 tempat duduk dan 20 ruang berdiri, sehingga jumlahnya sama banyak, bukan lebih banyak.<br>• <strong>Pernyataan 2 (Benar):</strong> Paragraf 3 menyatakan sekitar 60% penumpang pada jam keberangkatan adalah pelajar berseragam sekolah.<br>• <strong>Pernyataan 3 (Benar):</strong> Paragraf 4 menjelaskan sistem pembayaran menggunakan kartu uang elektronik dan kode QRIS.<br>• <strong>Pernyataan 4 (Salah):</strong> Paragraf 4 menyatakan proses naik turun penumpang berlangsung rata-rata hanya 25 detik per halte."
+  },
+  {
+    num: 3,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan struktur teks laporan hasil observasi (Definisi Umum).",
+    passageTitle: "Salak Pondoh sebagai Komoditas Unggulan Lereng Merapi",
+    paragraphs: [
+      "Salak pondoh (<em>Salacca zalacca</em>) adalah varietas tanaman palem berduri penghasil buah khas Kabupaten Sleman yang tumbuh subur di tanah vulkanik lereng Gunung Merapi. Tanaman ini dikenal luas karena daging buahnya yang renyah, beraroma harum, dan memiliki rasa manis meskipun dipetik sebelum matang sempurna.",
+      "Secara morfologi, batang tanaman salak pondoh sangat pendek dan hampir tidak tampak karena tertutup pelepah daun yang tumbuh rapat membentuk rumpun. Pelepah daunnya memiliki panjang antara 3 hingga 5 meter dengan deretan duri tajam berwarna cokelat kehitaman di sepanjang tangkai.",
+      "Buah salak pondoh tersusun dalam tandan rapat yang muncul di ketiak pelepah bagian bawah dekat permukaan tanah. Setiap buah berbentuk bulat telur terbalik dengan ujung meruncing serta terbungkus kulit bersisik cokelat mengilap yang tersusun rapi menyerupai genting.",
+      "Di wilayah Kapanewon Turi dan Tempel, kebun salak pondoh dikelola warga dengan sistem tumpang sari bersama tanaman keras seperti sengon dan kelapa. Naungan pohon pelindung tersebut berfungsi menjaga kelembapan udara agar buah salak berkembang optimal sepanjang musim.",
+      "Selain dipasarkan dalam bentuk buah segar ke berbagai kota di Pulau Jawa, hasil panen salak pondoh juga diolah menjadi keripik salak, dodol, dan sari buah. Keberadaan agrowisata petik salak di Sleman turut menjadikan tanaman ini sebagai ikon pertanian sekaligus edukasi bagi pelajar."
+    ],
+    question: "Bagian struktur <strong>definisi umum (pernyataan umum)</strong> dalam teks laporan hasil observasi tersebut ditunjukkan oleh paragraf ....",
+    options: [
+      "pertama, karena memperkenalkan pengertian umum, nama ilmiah, dan gambaran luas objek salak pondoh",
+      "kedua, karena memerinci ukuran panjang pelepah daun serta warna duri batang salak pondoh",
+      "keempat, karena menggambarkan teknik budidaya tumpang sari petani di wilayah Turi dan Tempel",
+      "kelima, karena merangkum berbagai produk olahan pangan dan manfaat agrowisata salak pondoh"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Struktur <em>definisi umum</em> berada di awal teks LHO dan berfungsi memberikan informasi umum mengenai objek yang diamati (nama objek, nama ilmiah <em>Salacca zalacca</em>, lokasi tumbuh, dan ciri umum). Paragraf 2–4 merupakan <em>deskripsi bagian</em>, sedangkan paragraf 5 merupakan <em>deskripsi manfaat/simpulan</em>."
+  },
+  {
+    num: 4,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan struktur teks laporan hasil observasi (Deskripsi Bagian / Simpulan).",
+    passageTitle: "Observasi Perpustakaan Digital SMP Negeri di Sleman",
+    paragraphs: [
+      "Perpustakaan Cendekia Nusantara merupakan pusat sumber belajar berbasis literasi cetak dan digital yang berada di lantai dua gedung utama sekolah. Ruang seluas 140 meter persegi ini dirancang dengan pencahayaan alami dari jendela kaca besar di sisi utara.",
+      "Pada zona koleksi cetak, terdapat delapan rak kayu berkapasitas 4.500 eksemplar buku yang dikelompokkan berdasarkan sistem klasifikasi persepuluhan Dewey. Koleksi tersebut meliputi buku fiksi remaja, ensiklopedia sains, referensi budaya Yogyakarta, serta majalah pendidikan terbitan berkala.",
+      "Beralih ke zona literasi digital, sekolah menyediakan dua belas unit komputer meja dan delapan tablet baca yang terhubung langsung ke katalog daring sekolah. Melalui perangkat tersebut, siswa dapat mengakses lebih dari 1.200 judul buku elektronik resmi maupun jurnal ilmiah remaja.",
+      "Zona baca santai di sudut barat ruangan dilengkapi karpet hijau bersih, meja lesehan rendah, serta dua puluh bantal duduk berwarna senada. Suasana ruangan terjaga tenang berkat pemasangan panel peredam suara pada dinding dan aturan senyap yang dipatuhi seluruh pengunjung.",
+      "Dengan perpaduan koleksi buku fisik yang lengkap serta fasilitas akses informasi digital yang memadai, perpustakaan ini berperan strategis dalam menumbuhkan budaya membaca dan keterampilan riset sederhana bagi seluruh peserta didik."
+    ],
+    question: "Paragraf kelima pada teks laporan hasil observasi di atas merupakan bagian struktur ....",
+    options: [
+      "simpulan (deskripsi manfaat), karena merangkum peran dan kegunaan perpustakaan bagi peserta didik",
+      "definisi umum, karena menyebutkan letak geografis dan luas bangunan perpustakaan secara menyeluruh",
+      "deskripsi bagian pertama, karena memerinci jumlah rak kayu dan pengelompokan buku fiksi remaja",
+      "orientasi masalah, karena memaparkan hambatan siswa saat mengakses katalog buku elektronik sekolah"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Paragraf kelima menyimpulkan ringkasan hasil observasi serta menjelaskan manfaat utama keberadaan perpustakaan bagi peserta didik, sehingga termasuk bagian <strong>simpulan / deskripsi manfaat</strong>."
+  },
+  {
+    num: 5,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan konjungsi yang tepat untuk melengkapi kalimat rumpang dalam LHO.",
+    passageTitle: "Pengamatan Biopori di Halaman Sekolah Adiwiyata",
+    paragraphs: [
+      "Lubang resapan biopori merupakan lubang silindris yang dibuat secara tegak lurus ke dalam tanah dengan diameter sekitar 10 hingga 15 sentimeter. Di lingkungan sekolah, pembuatan lubang ini bertujuan mengatasi genangan air hujan sekaligus mengolah sampah organik dedaunan.",
+      "Berdasarkan pengamatan di halaman belakang sekolah, terdapat 24 titik lubang biopori yang tersebar di bawah pohon ketapang kencana dan mahoni. Setiap lubang dipasangi pipa paralon berlubang di bagian atas agar dinding tanah tidak mudah longsor saat terinjak.",
+      "Sampah daun kering yang disapu petugas kebersihan setiap pagi dimasukkan ke dalam lubang biopori hingga penuh. Proses penguraian sampah organik tersebut berlangsung secara alami dengan bantuan fauna tanah seperti cacing tanah dan mikroorganisme pengurai.",
+      "Air hujan yang mengguyur halaman sekolah tidak lagi menggenang lama [...] langsung meresap melalui pori-pori tanah di sekitar lubang biopori.",
+      "Setelah dua hingga tiga bulan, sampah daun di dalam lubang berubah menjadi kompos gembur berwarna cokelat kehitaman. Kompos hasil panen biopori tersebut selanjutnya dimanfaatkan siswa anggota kader lingkungan untuk memupuk tanaman toga di kebun sekolah."
+    ],
+    question: "Konjungsi (kata hubung) intrakalimat yang paling tepat untuk melengkapi bagian rumpang pada paragraf keempat adalah ....",
+    options: [
+      "melainkan",
+      "tetapi",
+      "sedangkan",
+      "sehingga"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Dalam kaidah bahasa Indonesia, pasangan korelatif untuk kata ingkar <strong>tidak</strong> (pada frasa <em>'tidak lagi menggenang lama'</em>) adalah <strong>melainkan</strong> (<em>tidak ..., melainkan ...</em>). Kata <em>tetapi</em> berpasangan dengan <em>bukan</em> (<em>bukan ..., tetapi ...</em>)."
+  },
+  {
+    num: 6,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan makna kata dari teks LHO yang disajikan.",
+    passageTitle: "Budidaya Ikan Nila Sistem Bioflok di Minggir, Sleman",
+    paragraphs: [
+      "Kelompok pembudi daya ikan di Kapanewon Minggir, Kabupaten Sleman, menerapkan teknologi bioflok dalam kolam terpal bundar berdiameter empat meter. Sistem ini memadukan pemeliharaan ikan nila merah dengan pengelolaan kualitas air berbasis mikroorganisme menguntungkan.",
+      "Dalam kolam bioflok, udara dipompa secara terus-menerus menggunakan mesin aerator selama dua puluh empat jam penuh. Gelembung udara tersebut berfungsi menjaga kadar oksigen terlarut sekaligus mengaduk partikel organik agar tidak mengendap di dasar kolam.",
+      "Penambahan sumber karbon seperti molase dan probiotik memicu pertumbuhan koloni bakteri heterotrof di dalam air. Bakteri tersebut menyerap limbah amonia dari sisa pakan dan kotoran ikan lalu mengubahnya menjadi gumpalan biomassa kaya protein yang dapat dimakan kembali oleh ikan nila.",
+      "Kepadatan tebar benih pada sistem bioflok dapat mencapai seratus ekor per meter kubik, jauh lebih tinggi dibandingkan kolam tanah konvensional. Meskipun padat tebar tinggi, tingkat kelangsungan hidup ikan tetap stabil di atas sembilan puluh persen karena kualitas air terkendali.",
+      "Penggunaan air pada kolam bioflok juga sangat hemat karena peternak tidak perlu melakukan pergantian air secara berkala hingga masa panen tiba. Air sisa panen yang kaya unsur hara bahkan dapat dialirkan langsung untuk menyiram lahan persawahan di sekitar kolam."
+    ],
+    question: "Makna kata <strong>biomassa</strong> pada paragraf ketiga teks laporan hasil observasi tersebut adalah ....",
+    options: [
+      "bahan organik yang berasal dari organisme hidup dan dapat dimanfaatkan sebagai sumber nutrisi atau energi",
+      "zat kimia buatan pabrik yang dicampurkan ke dalam air kolam untuk membunuh seluruh bakteri pengurai",
+      "alat pengukur suhu dan derajat keasaman air yang dipasang otomatis pada dinding kolam terpal bundar",
+      "limbah plastik bekas kemasan pakan ikan yang mengapung di permukaan kolam saat mesin aerator mati"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Menurut KBBI dan konteks kalimat <em>'mengubahnya menjadi gumpalan biomassa kaya protein yang dapat dimakan kembali oleh ikan nila'</em>, biomassa bermakna bahan organik yang dihasilkan oleh organisme hidup (koloni mikroorganisme/bakteri)."
+  },
+  {
+    num: 7,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan gagasan utama paragraf dalam teks LHO.",
+    passageTitle: "Kantin Sehat Bebas Plastik Sekali Pakai di Sekolah",
+    paragraphs: [
+      "Kantin Sehat Pelita Bangsa merupakan unit layanan penyedia makanan dan minuman bagi warga sekolah yang menerapkan prinsip ramah lingkungan. Seluruh transaksi konsumsi di kantin ini dilarang menggunakan kemasan plastik sekali pakai maupun wadah berbahan polistirena.",
+      "Penyajian makanan berat seperti nasi soto, pecel sayur, dan nasi goreng menggunakan piring melamin serta sendok logam yang dicuci bersih dengan air mengalir. Sementara itu, minuman hangat maupun dingin disajikan dalam gelas kaca tebal atau diisikan langsung ke dalam botol minum pribadi milik siswa.",
+      "Untuk jajanan tradisional seperti lemper, nagasari, dan kue lumpur, para pedagang menggunakan pembungkus alami berupa daun pisang dan daun jati. Penggunaan pembungkus organik ini membuat aroma makanan lebih sedap sekaligus mengurangi timbulan sampah anorganik sekolah hingga 75 persen setiap hari.",
+      "Setiap gerai kantin wajib mencantumkan label kandungan gizi sederhana serta memastikan bahan pangan bebas dari pewarna tekstil dan pengawet berbahaya. Tim pengawas gizi dari unit kesehatan sekolah memeriksa kebersihan dapur dan kesegaran bahan baku secara rutin setiap hari Senin.",
+      "Penerapan konsep kantin bebas plastik tersebut terbukti menciptakan lingkungan makan yang bersih, sehat, dan nyaman. Siswa pun terbiasa membawa peralatan makan sendiri dari rumah sebagai bentuk tanggung jawab menjaga kelestarian lingkungan sekolah."
+    ],
+    question: "Gagasan utama paragraf ketiga pada teks laporan hasil observasi tersebut adalah ....",
+    options: [
+      "penggunaan pembungkus alami untuk jajanan tradisional berhasil menekan sampah anorganik sekolah",
+      "daftar jenis kue tradisional yang paling banyak digemari siswa saat jam istirahat pertama di kantin",
+      "cara melipat daun pisang dan daun jati agar jajanan pasar tidak mudah basi hingga siang hari",
+      "perbandingan harga jajanan tradisional berbungkus daun dengan jajanan kemasan pabrik modern"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Paragraf ketiga berfokus pada penggunaan pembungkus alami (daun pisang dan daun jati) untuk jajanan tradisional serta dampaknya dalam mengurangi sampah anorganik sekolah hingga 75 persen."
+  },
+  {
+    num: 8,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan kata/kalimat definisi berdasarkan teks LHO yang disajikan.",
+    passageTitle: "Pengamatan Seni Gerabah Kasongan dalam Pembelajaran Budaya Lokal",
+    paragraphs: [
+      "Gerabah merupakan perkakas atau benda kerajinan yang terbuat dari tanah liat yang dibentuk kemudian dibakar pada suhu tinggi hingga mengeras. Di kawasan wisata seni Kasongan, kerajinan gerabah telah berkembang dari peralatan dapur tradisional menjadi karya seni dekoratif bernilai estetika tinggi.",
+      "Bahan baku utama pembuatan gerabah terdiri atas campuran tanah liat jenis lempung dan pasir halus dengan perbandingan tertentu. Kedua bahan tersebut diaduk menggunakan mesin penggiling tanah hingga menghasilkan adonan liat yang elastis dan tidak mudah retak saat dibentuk.",
+      "Proses pembentukan badan gerabah dilakukan dengan teknik putar menggunakan meja putar (<em>perbot</em>) maupun teknik cetak tuang untuk ukuran besar. Pengrajin membentuk lekukan guci dan pot tanaman dengan ketelitian tinggi menggunakan bilah bambu dan kain basah untuk menghaluskan permukaan.",
+      "Setelah melalui tahap pengeringan di bawah sinar matahari selama tiga hingga lima hari, gerabah mentah dimasukkan ke dalam tungku pembakaran. Pembakaran menggunakan kayu bakar dan sekam padi berlangsung selama delapan jam hingga warna tanah berubah menjadi merah bata yang kokoh.",
+      "Tahap akhir berupa pewarnaan dan penyelesaian permukaan menggunakan cat akrilik, teknik tempel pecahan kulit telur, atau lapisan glasir mengilap. Hasil karya gerabah tersebut kemudian dipajang di ruang pamer sepanjang jalan utama untuk dipasarkan kepada wisatawan lokal maupun mancanegara."
+    ],
+    question: "Kalimat definisi yang terdapat pada teks laporan hasil observasi tersebut adalah ....",
+    options: [
+      "Gerabah merupakan perkakas atau benda kerajinan yang terbuat dari tanah liat yang dibentuk kemudian dibakar pada suhu tinggi hingga mengeras.",
+      "Bahan baku utama pembuatan gerabah terdiri atas campuran tanah liat jenis lempung dan pasir halus dengan perbandingan tertentu.",
+      "Proses pembentukan badan gerabah dilakukan dengan teknik putar menggunakan meja putar maupun teknik cetak tuang untuk ukuran besar.",
+      "Tahap akhir berupa pewarnaan dan penyelesaian permukaan menggunakan cat akrilik, teknik tempel pecahan kulit telur, atau lapisan glasir mengilap."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat definisi ditandai dengan penggunaan kopula atau verba definitif seperti <em>merupakan, adalah, ialah, yaitu</em> yang menjelaskan batasan pengertian suatu istilah secara umum."
+  },
+  {
+    num: 9,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menentukan pernyataan yang sesuai isi teks LHO.",
+    passageTitle: "Taman Toga dan Hidroponik SMP Negeri di Kalasan",
+    paragraphs: [
+      "Taman Tanaman Obat Keluarga (Toga) dan instalasi hidroponik SMP Negeri di Kapanewon Kalasan menempati lahan seluas 95 meter persegi di sisi timur laboratorium IPA. Area ini dikelola secara bergilir oleh kelompok kerja siswa kelas VII dan VIII di bawah bimbingan guru mata pelajaran Prakarya.",
+      "Pada petak tanah taman toga, tumbuh dua puluh lima jenis tanaman berkhasiat obat, di antaranya jahe merah, kunyit putih, temulawak, kencur, serai wangi, dan kumis kucing. Setiap tanaman dilengkapi papan nama akrilik yang memuat nama lokal, nama ilmiah, serta manfaat kesehatannya.",
+      "Di bagian tengah taman berdiri tiga rak instalasi hidroponik sistem <em>Nutrient Film Technique</em> (NFT) yang menampung 360 lubang tanam. Sistem ini mengalirkan larutan nutrisi mineral secara tipis dan berkelanjutan melalui talang pipa PVC menggunakan pompa listrik bertenaga surya.",
+      "Jenis sayuran yang dibudidayakan pada instalasi hidroponik meliputi selada hijau, pakcoy, kangkung darat, dan bayam merah. Masa panen sayuran hidroponik relatif singkat, yakni berkisar antara 25 hingga 30 hari sejak bibit dipindahkan ke dalam netpot.",
+      "Hasil panen sayuran segar dipasarkan kepada guru dan orang tua siswa melalui koperasi sekolah setiap hari Jumat pagi. Dana hasil penjualan tersebut dicatat secara transparan dan digunakan kembali untuk membeli benih unggul serta larutan nutrisi periode tanam berikutnya."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> pernyataan yang sesuai dengan isi teks laporan hasil observasi tersebut! (Pilih 3 jawaban benar)",
+    options: [
+      "Instalasi hidroponik di sekolah tersebut menggunakan pompa bertenaga surya untuk mengalirkan larutan nutrisi.",
+      "Seluruh tanaman obat di taman toga hanya diberi label nama daerah tanpa mencantumkan nama ilmiahnya.",
+      "Sayuran hidroponik seperti selada hijau dan pakcoy dapat dipanen dalam waktu kurang dari satu bulan setelah tanam.",
+      "Keuntungan penjualan hasil panen hidroponik dikelola untuk membeli benih dan nutrisi periode berikutnya."
+    ],
+    answers: [0, 2, 3],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 3, dan 4</strong><br>• <strong>Opsi 1 (Benar):</strong> Paragraf 3 menyatakan larutan nutrisi dialirkan menggunakan pompa listrik bertenaga surya.<br>• <strong>Opsi 2 (Salah):</strong> Paragraf 2 menyebutkan papan nama memuat nama lokal, nama ilmiah, dan manfaat kesehatannya.<br>• <strong>Opsi 3 (Benar):</strong> Paragraf 4 menyebutkan masa panen berkisar 25–30 hari (kurang dari/sekitar satu bulan).<br>• <strong>Opsi 4 (Benar):</strong> Paragraf 5 menjelaskan dana penjualan digunakan untuk membeli benih unggul dan larutan nutrisi berikutnya."
+  },
+  {
+    num: 10,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan makna kata dari teks LHO yang disajikan.",
+    passageTitle: "Keanekaragaman Anggrek Alam di Kawasan Hutan Turgo",
+    paragraphs: [
+      "Hutan lindung di lereng Bukit Turgo, Pakem, Kabupaten Sleman, menyimpan kekayaan flora pegunungan yang sangat beragam, salah satunya adalah keluarga anggrek alam (<em>Orchidaceae</em>). Kelembapan udara yang tinggi serta kabut pagi yang sering menyelimuti kawasan ini menciptakan mikroklimat ideal bagi pertumbuhan anggrek.",
+      "Berdasarkan pengamatan di sepanjang jalur pendakian hingga ketinggian 1.100 meter di atas permukaan laut, sebagian besar anggrek yang ditemukan bersifat epifit. Tanaman ini tumbuh menempel pada batang dan dahan pohon-pohon besar seperti puspa dan rasamala tanpa mengambil zat hara dari pohon inangnya.",
+      "Salah satu spesies yang menarik perhatian adalah anggrek merpati (<em>Dendrobium crumenatum</em>) yang bunganya berwarna putih bersih dengan semburat kuning di bagian bibir bunga. Bunga anggrek ini mekar secara serempak dalam waktu singkat setelah terjadi penurunan suhu udara akibat hujan deras.",
+      "Selain jenis epifit, ditemukan pula beberapa anggrek terestrial yang tumbuh langsung di atas lapisan humus tanah hutan yang gembur. Daunnya berbentuk pita memanjang dengan tulang daun sejajar dan permukaan berlapis lilin tipis untuk mengurangi penguapan.",
+      "Pelestarian anggrek alam di kawasan Bukit Turgo terus dijaga oleh petugas taman nasional bersama masyarakat mitra polisi hutan. Pengunjung dilarang keras mengambil atau memindahkan tanaman anggrek dari habitat aslinya demi menjaga kelestarian plasma nutfah lereng Merapi."
+    ],
+    question: "Makna istilah <strong>epifit</strong> pada paragraf kedua teks laporan hasil observasi tersebut adalah ....",
+    options: [
+      "tumbuhan yang tumbuh menumpang pada tumbuhan lain tetapi tidak merugikan atau mengambil makanan dari inangnya",
+      "tumbuhan parasit yang menyerap sari makanan dari batang pohon besar hingga menyebabkan pohon inang mati",
+      "tumbuhan air yang seluruh bagian akar dan batangnya terendam di dasar sungai pegunungan berarus deras",
+      "tumbuhan semusim yang hanya dapat bertahan hidup pada tanah berpasir kering tanpa naungan pepohonan"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Dalam biologi maupun penjelasan kontekstual paragraf kedua (<em>'tumbuh menempel pada batang dan dahan pohon-pohon besar ... tanpa mengambil zat hara dari pohon inangnya'</em>), <strong>epifit</strong> berarti tumbuhan yang menumpang pada tumbuhan lain tanpa bersifat parasit."
+  },
+  {
+    num: 11,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menentukan penggunaan ejaan yang tepat (penulisan kata bahasa asing/daerah dengan huruf miring serta tanda baca titik, koma, titik dua, titik koma sesuai materi Bab 1).",
+    passageTitle: "Observasi Pasar Tradisional Colombo di Jalan Kaliurang",
+    paragraphs: [
+      "Pasar Colombo merupakan salah satu pasar rakyat legendaris di Kabupaten Sleman yang telah direvitalisasi menjadi pasar berkonsep bersih dan tertata. Aktivitas perdagangan di pasar ini mulai ramai sejak pukul 04.30 WIB ketika para petani dari lereng Merapi menurunkan hasil bumi segar.",
+      "Penataan lapak pedagang dibagi ke dalam beberapa zona khusus agar pengunjung mudah menemukan kebutuhan harian. Zona basah ditempatkan di bagian belakang dengan saluran drainase tertutup, sedangkan zona kering berada di sisi depan menghadap jalan utama.",
+      "Beragam jajanan tradisional khas Yogyakarta tersaji rapi di meja pedagang bagian tengah pasar. Pengunjung dapat menjumpai penganan lokal seperti <em>jadah tempe</em>, <em>kipo</em>, <em>getuk lindri</em>, dan <em>tiwul ayu</em> yang dibungkus daun pisang segar.",
+      "Selain berbelanja secara tunai, sebagian besar pedagang muda telah menyediakan layanan pembayaran digital berbasis <em>quick response code</em>. Penerapan sistem transaksi nontunai tersebut memudahkan pembeli yang tidak membawa uang receh dalam jumlah banyak.",
+      "Kebersihan lorong pasar terjaga dengan baik berkat kerja sama petugas kebersihan dan paguyuban pedagang. Setiap pukul 11.00 WIB, lantai keramik pasar disemprot air bertekanan tinggi sehingga tidak menimbulkan bau tidak sedap pada siang hari."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> kalimat di bawah ini yang menerapkan aturan penulisan huruf miring dan tanda baca secara tepat sesuai PUEBI/EYD V! (Pilih 3 jawaban benar)",
+    options: [
+      "Di zona kuliner pasar tersedia beberapa penganan tradisional khas Jawa, seperti <em>jadah tempe</em>, <em>getuk lindri</em>, dan <em>tiwul ayu</em>.",
+      "Pedagang di Pasar Colombo menyediakan perlengkapan dapur: panci, wajan, sendok sayur; serta bahan pangan pokok: beras, gula, dan minyak goreng.",
+      "Sistem pembayaran nontunai berbasis <em>quick response code</em> membantu pedagang menghitung pemasukan harian secara akurat.",
+      "Pengunjung pasar membeli sayur bayam; kacang panjang; dan wortel di lapak bagian utara."
+    ],
+    answers: [0, 1, 2],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 3</strong><br>• <strong>Opsi 1 (Benar):</strong> Istilah bahasa daerah (<em>jadah tempe, getuk lindri, tiwul ayu</em>) dicetak miring, dan tanda koma digunakan tepat sebelum kata <em>dan</em> dalam perincian lebih dari dua unsur.<br>• <strong>Opsi 2 (Benar):</strong> Tanda titik dua (:) digunakan tepat untuk mengawali perincian, dan tanda titik koma (;) digunakan tepat untuk memisahkan bagian-bagian pemerincian yang sudah mengandung tanda koma.<br>• <strong>Opsi 3 (Benar):</strong> Istilah bahasa asing (<em>quick response code</em>) ditulis miring.<br>• <strong>Opsi 4 (Salah):</strong> Pemerincian sederhana cukup menggunakan tanda koma (,), bukan titik koma (;)."
+  },
+  {
+    num: 12,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Menentukan struktur teks laporan hasil observasi.",
+    passageTitle: "Pengamatan Museum Gunungapi Merapi di Pakem, Sleman",
+    paragraphs: [
+      "Museum Gunungapi Merapi (MGM) adalah museum edukasi kebencanaan geologi yang berlokasi di Dusun Banteng, Kalurahan Hargobinangun, Kapanewon Pakem, Kabupaten Sleman. Bangunan museum ini memiliki arsitektur unik berbentuk kerucut raksasa yang melambangkan puncak Gunung Merapi.",
+      "Pada lantai pertama ruang pamer utama, pengunjung disambut maket besar kawasan Gunung Merapi yang dilengkapi simulasi visual aliran awan panas dan lahar hujan. Di sekeliling ruangan terdapat panel informasi mengenai sejarah letusan Merapi dari abad ke-19 hingga letusan besar tahun 2010.",
+      "Bergeser ke ruang peraga kegempaan, tersedia alat seismograf analog dan digital yang merekam getaran aktivitas vulkanik secara waktu nyata. Pengunjung juga dapat menyaksikan bukti fisik berupa sisa peralatan rumah tangga warga yang meleleh akibat terjangan awan panas bersuhu ratusan derajat celsius.",
+      "Pada lantai kedua, terdapat ruang auditorium berkapasitas seratus kursi yang menayangkan film dokumenter mitigasi bencana gunung api. Selain itu, tersedia zona simulasi gempa bumi tempat pelajar dapat merasakan getaran berbagai skala kekuatan secara aman.",
+      "Keberadaan Museum Gunungapi Merapi memberikan pemahaman ilmiah mengenai karakter gunung berapi teraktif di Indonesia sekaligus membangun kesadaran kesiapsiagaan bencana bagi masyarakat dan generasi muda."
+    ],
+    question: "Paragraf kedua, ketiga, dan keempat pada teks laporan hasil observasi di atas membentuk struktur ....",
+    options: [
+      "deskripsi bagian, karena memerinci ruang-ruang pamer dan fasilitas edukasi yang ada di dalam museum",
+      "definisi umum, karena menjelaskan pengertian museum kebencanaan serta lokasi geografisnya di Sleman",
+      "simpulan laporan, karena merangkum keseluruhan manfaat kunjungan museum bagi kesiapsiagaan siswa",
+      "argumentasi tesis, karena memuat pendapat pribadi penulis mengenai keindahan arsitektur gedung museum"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Paragraf 2 (lantai pertama ruang pamer utama), paragraf 3 (ruang peraga kegempaan), dan paragraf 4 (lantai kedua auditorium & simulasi gempa) secara berurutan merinci bagian-bagian objek yang diamati, sehingga merupakan struktur <strong>deskripsi bagian</strong>."
+  },
+  {
+    num: 13,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PG",
+    indicator: "Penggunaan huruf kapital yang tepat dalam teks LHO.",
+    passageTitle: "Kunjungan Observasi ke Candi Sambisari di Kalasan",
+    paragraphs: [
+      "Candi Sambisari merupakan situs peninggalan budaya Hindu yang terletak sekitar enam meter di bawah permukaan tanah di Kalurahan Purwomartani, Kapanewon Kalasan. Candi ini ditemukan secara tidak sengaja oleh seorang petani pada tahun 1966 ketika sedang mencangkul sawah.",
+      "Kompleks candi dikelilingi oleh dinding pagar batu andesit yang rapi serta hamparan rumput hijau yang terawat. Di bagian tengah halaman utama berdiri satu candi induk yang menghadap ke arah barat dan tiga candi perwara yang berjajar di depannya.",
+      "Pada dinding luar tubuh candi induk terdapat relung-relung yang berisi arca Durga Mahisasuramardini, Ganesha, dan Agastya. Pahatan relief pada batu candi tampak masih sangat tajam dan halus karena selama berabad-abad terlindung timbunan abu vulkanik Gunung Merapi.",
+      "Sistem saluran drainase di dasar pelataran candi dirancang sedemikian rupa dengan pompa penyedot air otomatis agar kompleks candi tidak tergenang saat musim hujan tiba.",
+      "Situs Candi Sambisari menjadi laboratorium sejarah terbuka yang sering dikunjungi siswa SMP di Kabupaten Sleman untuk mempelajari teknik arsitektur kuno dan pelestarian cagar budaya."
+    ],
+    question: "Kalimat berikut ini yang menggunakan <strong>huruf kapital secara tepat</strong> sesuai kaidah ejaan bahasa Indonesia adalah ....",
+    options: [
+      "Peserta didik SMP Negeri 1 Kalasan mengamati arca Ganesha di kompleks Candi Sambisari pada hari Selasa.",
+      "Peserta didik smp negeri 1 Kalasan mengamati arca ganesha di kompleks candi Sambisari pada hari selasa.",
+      "Peserta didik SMP Negeri 1 Kalasan mengamati Arca Ganesha di Kompleks Candi Sambisari pada Hari Selasa.",
+      "Peserta didik SMP Negeri 1 kalasan mengamati arca Ganesha di kompleks Candi sambisari pada hari Selasa."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kaidah huruf kapital: (1) Nama lembaga pendidikan resmi ditulis kapital (<em>SMP Negeri 1 Kalasan</em>); (2) Nama tokoh/dewa ditulis kapital (<em>Ganesha</em>), sedangkan kata jenis <em>arca</em> dan <em>kompleks</em> ditulis huruf kecil; (3) Nama tempat geografis/situs diikuti nama diri ditulis kapital (<em>Candi Sambisari</em>); (4) Nama hari ditulis kapital (<em>Selasa</em>), sedangkan kata <em>hari</em> ditulis kecil."
+  },
+  {
+    num: 14,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menentukan fakta/opini yang terdapat dalam teks LHO (kalimat objektif vs subjektif).",
+    passageTitle: "Pengamatan Kegiatan Ekstrakurikuler Karawitan di Sekolah",
+    paragraphs: [
+      "Ekstrakurikuler karawitan di SMP Harapan Bangsa dilaksanakan setiap hari Rabu pukul 15.00 hingga 17.00 WIB di ruang kesenian sekolah. Kegiatan ini diikuti oleh tiga puluh dua siswa dari kelas VII dan VIII yang terbagi dalam dua kelompok latihan.",
+      "Seperangkat gamelan Jawa laras pelog dan slendro tertata rapi di atas karpet merah ruang kesenian. Instrumen tersebut meliputi kendang, bonang barung, saron, demung, slenthem, gender, kenong, serta gong ageng yang digantung pada gayor kayu berukir.",
+      "Pada sesi latihan yang diamati, para siswa memainkan gending <em>Lancaran Gugur Gunung</em> dengan tempo yang selaras mengikuti aba-aba pukulan kendang. Pelatih karawitan membimbing siswa membaca notasi kepatihan yang tertulis pada papan tulis putih di depan ruangan.",
+      "Alunan suara gamelan yang dimainkan para siswa terdengar sangat merdu dan menenangkan hati siapa pun yang melintas di depan ruang kesenian. Menurut pendapat pembina seni, karawitan merupakan ekstrakurikuler paling berkelas yang wajib dilestarikan generasi muda.",
+      "Melalui latihan rutin setiap pekan, siswa tidak hanya menguasai teknik menabuh instrumen musik tradisional, tetapi juga melatih konsentrasi, kekompakan tim, dan kesabaran dalam bekerja sama."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> kalimat yang merupakan <strong>FAKTA (bersifat objektif dan terukur)</strong> berdasarkan teks laporan hasil observasi di atas! (Pilih 3 jawaban benar)",
+    options: [
+      "Ekstrakurikuler karawitan dilaksanakan setiap hari Rabu pukul 15.00 hingga 17.00 WIB dan diikuti oleh tiga puluh dua siswa.",
+      "Seperangkat gamelan Jawa laras pelog dan slendro di ruang kesenian meliputi kendang, bonang barung, saron, demung, dan gong ageng.",
+      "Alunan suara gamelan yang dimainkan para siswa terdengar sangat merdu dan menenangkan hati siapa pun yang melintas.",
+      "Pelatih karawitan membimbing siswa membaca notasi kepatihan yang tertulis pada papan tulis putih di depan ruangan."
+    ],
+    answers: [0, 1, 3],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 4</strong><br>• <strong>Opsi 1, 2, dan 4 adalah FAKTA:</strong> Memuat data waktu yang pasti, jumlah peserta terukur (32 siswa), rincian instrumen yang nyata ada, dan aktivitas pengamatan objektif.<br>• <strong>Opsi 3 adalah OPINI:</strong> Menggunakan kata sifat penilaian subjektif (<em>sangat merdu, menenangkan hati</em>) yang bergantung pada perasaan pendengar."
+  },
+  {
+    num: 15,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menentukan struktur teks laporan hasil observasi.",
+    passageTitle: "Pengamatan Pusat Daur Ulang Sampah Mandiri (PDSM) Sleman",
+    paragraphs: [
+      "Pusat Daur Ulang Sampah Mandiri (PDSM) merupakan fasilitas pengolahan sampah terpadu berbasis masyarakat yang dikelola oleh kelompok swadaya di wilayah Sleman bagian tengah. Fasilitas ini hadir sebagai solusi pengelolaan sampah rumah tangga agar tidak seluruhnya berakhir di tempat pembuangan akhir.",
+      "Pada area pemilahan utama, sampah yang datang dari warga dipisahkan menjadi tiga kategori besar, yaitu sampah organik sisa dapur, sampah anorganik bernilai ekonomis, serta sampah residu. Petugas menggunakan meja pilah tinggi dan sarung tangan pelindung selama proses penyortiran berlangsung.",
+      "Sampah organik berupa sisa sayuran dan kulit buah diolah di ruang biokonversi menggunakan larva lalat tentara hitam (<em>maggot</em>). Dalam waktu dua minggu, ribuan larva tersebut mampu mengurai puluhan kilogram sampah organik sekaligus menghasilkan pakan berprotein tinggi bagi ternak unggas dan ikan.",
+      "Sementara itu, sampah anorganik seperti botol plastik PET, kardus, dan kaleng aluminium dipres menggunakan mesin hidraulik menjadi balok-balok padat agar hemat ruang penyimpanan sebelum dikirim ke pabrik daur ulang.",
+      "Keberadaan PDSM terbukti mampu menekan volume sampah kiriman ke tempat pembuangan akhir hingga enam puluh persen sekaligus menciptakan lapangan kerja ramah lingkungan bagi warga sekitar."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> pernyataan yang benar mengenai struktur teks laporan hasil observasi di atas! (Pilih 2 jawaban benar)",
+    options: [
+      "Paragraf pertama berfungsi sebagai definisi umum karena memperkenalkan pengertian dan tujuan umum PDSM.",
+      "Paragraf kedua, ketiga, dan keempat merupakan deskripsi bagian karena memerinci alur dan ruang pengolahan sampah.",
+      "Paragraf ketiga merupakan simpulan karena merangkum keseluruhan manfaat ekonomi PDSM bagi masyarakat.",
+      "Paragraf kelima merupakan definisi umum karena menjelaskan lokasi geografis PDSM di Kabupaten Sleman."
+    ],
+    answers: [0, 1],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1 dan 2</strong><br>• <strong>Opsi 1 (Benar):</strong> Paragraf 1 menjelaskan definisi dan gambaran umum objek PDSM.<br>• <strong>Opsi 2 (Benar):</strong> Paragraf 2–4 memerinci bagian-bagian proses pengolahan sampah (area pemilahan, ruang biokonversi maggot, dan pengepresan anorganik).<br>• <strong>Opsi 3 &amp; 4 (Salah):</strong> Paragraf 5 adalah simpulan/deskripsi manfaat, bukan paragraf 3."
+  },
+  {
+    num: 16,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menentukan pernyataan yang sesuai/tidak sesuai teks LHO.",
+    passageTitle: "Sistem Irigasi Selokan Mataram di Wilayah Sleman",
+    paragraphs: [
+      "Selokan Mataram merupakan kanal irigasi bersejarah sepanjang 30,8 kilometer yang menghubungkan aliran Sungai Progo di sisi barat dengan Sungai Opak di sisi timur wilayah Daerah Istimewa Yogyakarta. Saluran air ini melintasi sejumlah kapanewon di Kabupaten Sleman, mulai dari Minggir, Seyegan, Mlati, Depok, hingga Kalasan.",
+      "Berdasarkan pengamatan di ruas Desa Sinduadi, Mlati, lebar permukaan saluran mencapai sekitar enam meter dengan dinding tanggul pasangan batu kali yang kokoh. Debit air mengalir stabil sepanjang tahun dengan warna kecokelatan yang membawa endapan mineral subur dari hulu Sungai Progo.",
+      "Di sepanjang alirannya, terdapat puluhan pintu air sekunder yang mengatur pembagian pasokan air menuju jaringan irigasi tersier di lahan pertanian warga. Berkat pasokan air yang terjaga, area persawahan di koridor Selokan Mataram mampu panen padi hingga dua sampai tiga kali dalam setahun.",
+      "Selain mengairi sawah, saluran ini juga dimanfaatkan warga untuk budidaya ikan air tawar menggunakan karamba jaring apung di beberapa titik yang diperbolehkan pengelola. Jalan inspeksi beraspal di sisi utara selokan turut berfungsi sebagai jalur penghubung transportasi warga dan pesepeda.",
+      "Untuk menjaga kelancaran aliran air, balai pengelola sumber daya air secara berkala melakukan pengerukan sedimentasi lumpur serta pembersihan sampah ranting yang tersangkut di pintu-pintu pembagi air."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> pernyataan yang <strong>TIDAK SESUAI</strong> dengan isi teks laporan hasil observasi di atas! (Pilih 2 jawaban yang tidak sesuai)",
+    options: [
+      "Selokan Mataram menghubungkan aliran Sungai Opak di sisi barat dengan Sungai Progo di sisi timur.",
+      "Aliran air Selokan Mataram hanya mengalir pada musim hujan dan mengering total saat musim kemarau.",
+      "Panjang kanal irigasi Selokan Mataram mencapai 30,8 kilometer dan melintasi beberapa kapanewon di Sleman.",
+      "Jalan inspeksi di sisi utara selokan dimanfaatkan warga sebagai jalur transportasi maupun bersepeda."
+    ],
+    answers: [0, 1],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1 dan 2 (Tidak Sesuai)</strong><br>• <strong>Opsi 1 (Tidak Sesuai):</strong> Paragraf 1 menyebutkan Selokan Mataram menghubungkan Sungai Progo di sisi <em>barat</em> dengan Sungai Opak di sisi <em>timur</em> (terbalik pada opsi).<br>• <strong>Opsi 2 (Tidak Sesuai):</strong> Paragraf 2 menegaskan debit air mengalir <em>stabil sepanjang tahun</em>, tidak mengering saat kemarau.<br>• <strong>Opsi 3 &amp; 4 (Sesuai):</strong> Tercantum jelas pada paragraf 1 dan paragraf 4."
+  },
+  {
+    num: 17,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menganalisis isi teks laporan hasil observasi.",
+    passageTitle: "Pengamatan Kegiatan Bank Sampah Sekolah 'Bumi Lestari'",
+    paragraphs: [
+      "Bank Sampah Sekolah 'Bumi Lestari' beroperasi setiap hari Jumat pagi pukul 07.00 hingga 07.45 WIB di selasar gedung serbaguna. Program ini dikelola oleh pengurus OSIS seksi lingkungan hidup bersama perwakilan setiap kelas VII, VIII, dan IX.",
+      "Sebelum jam pelajaran pertama dimulai, perwakilan siswa membawa karung berisi sampah anorganik terpilah dari masing-masing kelas menuju meja penimbangan. Jenis sampah yang diterima meliputi botol plastik bening, gelas plastik, kertas HVS bekas, kardus lipat, dan kaleng minuman.",
+      "Petugas penimbang mencatat berat setiap jenis sampah pada buku tabungan kelas dan aplikasi pencatatan digital sekolah. Nilai tabungan sampah dihitung berdasarkan daftar harga terkini dari pengepul mitra yang diperbarui setiap awal bulan.",
+      "Pada akhir semester, saldo tabungan sampah setiap kelas dapat dicairkan untuk membeli perlengkapan kebersihan kelas, tanaman hias teras, atau disumbangkan dalam kegiatan bakti sosial sekolah. Kelas dengan setoran sampah terbersih dan terbanyak memperoleh penghargaan Duta Lingkungan pada upacara bendera.",
+      "Melalui mekanisme bank sampah tersebut, volume sampah anorganik yang dibuang ke tempat penampungan sementara sekolah berkurang drastis. Siswa juga memperoleh pembelajaran nyata mengenai ekonomi sirkular dan kedisiplinan memilah sampah sejak dari sumbernya."
+    ],
+    question: "Berdasarkan analisis isi teks laporan hasil observasi di atas, pilih <strong>lebih dari satu</strong> dampak positif yang timbul dari operasional Bank Sampah 'Bumi Lestari'! (Pilih 3 jawaban benar)",
+    options: [
+      "Berkurangnya volume sampah anorganik yang masuk ke tempat penampungan sementara sekolah secara signifikan.",
+      "Terbentuknya pemahaman praktis siswa mengenai ekonomi sirkular dan kebiasaan memilah sampah sejak awal.",
+      "Tersedianya dana mandiri bagi setiap kelas untuk membeli perlengkapan kebersihan atau kegiatan bakti sosial.",
+      "Seluruh sisa makanan basah dari kantin sekolah dapat ditukarkan menjadi saldo tabungan tunai di bank sampah."
+    ],
+    answers: [0, 1, 2],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 3</strong><br>• <strong>Opsi 1 (Benar):</strong> Tercantum pada paragraf 5 kalimat pertama.<br>• <strong>Opsi 2 (Benar):</strong> Tercantum pada paragraf 5 kalimat kedua.<br>• <strong>Opsi 3 (Benar):</strong> Tercantum pada paragraf 4 kalimat pertama.<br>• <strong>Opsi 4 (Salah):</strong> Paragraf 2 menyebutkan bank sampah hanya menerima sampah <em>anorganik terpilah</em> (plastik, kertas, kardus, kaleng), bukan sisa makanan basah."
+  },
+  {
+    num: 18,
+    bab: "Bab 1: Teks Laporan Hasil Observasi",
+    type: "PGK",
+    indicator: "Menganalisis isi teks laporan hasil observasi.",
+    passageTitle: "Observasi Jalur Sepeda dan Trotoar Ramah Pejalan Kaki di Sleman",
+    paragraphs: [
+      "Pemerintah Kabupaten Sleman telah membangun jalur khusus sepeda dan trotoar ramah pejalan kaki di sepanjang ruas jalan protokol kawasan pusat pemerintahan. Fasilitas publik ini dirancang untuk mendorong budaya mobilitas aktif sekaligus menjamin keselamatan pengguna jalan nonbermotor.",
+      "Trotoar dibangun dengan lebar rata-rata 2,5 meter menggunakan lantai batu alam bertekstur tidak licin. Di bagian tengah trotoar terpasang ubin pemandu berwarna kuning (<em>guiding block</em>) dengan pola garis dan bulat yang membantu penyandang disabilitas netra berjalan secara mandiri.",
+      "Di sisi luar trotoar yang berbatasan dengan badan jalan, terdapat jalur khusus sepeda selebar 1,5 meter yang dicat hijau terang serta dilengkapi marka bergambar sepeda. Pembatas fisik berupa patok lentur (<em>bollard</em>) dipasang setiap jarak sepuluh meter untuk mencegah kendaraan bermotor menyerobot jalur sepeda.",
+      "Pada beberapa titik teduh di bawah pohon tanjung dan angsana, disediakan bangku taman berbahan besi cor serta rak parkir sepeda gratis. Lampu penerangan jalan tenaga surya juga terpasang rapi untuk menjaga keamanan pejalan kaki pada malam hari.",
+      "Hasil pengamatan menunjukkan bahwa keberadaan infrastruktur yang terintegrasi ini meningkatkan minat pelajar dan warga untuk bersepeda maupun berjalan kaki pada jarak dekat. Kepatuhan pengendara kendaraan bermotor dalam menghormati marka jalan menjadi kunci utama keberlanjutan fungsi fasilitas tersebut."
+    ],
+    question: "Analisislah isi teks laporan hasil observasi tersebut, lalu pilih <strong>lebih dari satu</strong> pernyataan yang tepat mengenai fitur keselamatan dan aksesibilitas fasilitas jalan tersebut! (Pilih 3 jawaban benar)",
+    options: [
+      "Ubin pemandu kuning (<em>guiding block</em>) dipasang di tengah trotoar untuk memandu penyandang disabilitas netra.",
+      "Patok lentur (<em>bollard</em>) dipasang setiap sepuluh meter guna mencegah kendaraan bermotor memasuki jalur sepeda.",
+      "Permukaan trotoar menggunakan batu alam bertekstur tidak licin dan dilengkapi lampu penerangan tenaga surya.",
+      "Jalur sepeda dibuat menyatu tanpa marka dengan lajur cepat kendaraan bermotor agar menghemat lebar jalan."
+    ],
+    answers: [0, 1, 2],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 3</strong><br>• <strong>Opsi 1 (Benar):</strong> Dijelaskan pada paragraf 2.<br>• <strong>Opsi 2 (Benar):</strong> Dijelaskan pada paragraf 3.<br>• <strong>Opsi 3 (Benar):</strong> Dijelaskan pada paragraf 2 dan paragraf 4.<br>• <strong>Opsi 4 (Salah):</strong> Paragraf 3 menjelaskan jalur sepeda memiliki lebar 1,5 meter, dicat hijau terang, bermarka sepeda, dan dipisahkan patok lentur."
+  },
+
+  // =========================================================================
+  // BAB 2: IKLAN, SLOGAN, DAN POSTER (NO. 19 - 38)
+  // =========================================================================
+  {
+    num: 19,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan pernyataan yang sesuai dalam iklan/infografik.",
+    passageTitle: "Infografik Layanan Bimbingan Belajar Literasi & Numerasi",
+    paragraphs: [
+      "Menjelang pelaksanaan Asesmen Sumatif Akhir Semester, banyak siswa kelas VIII mencari lembaga pendampingan belajar yang efektif dan terjangkau. Salah satu lembaga kursus edukasi di kawasan Depok, Sleman, menerbitkan infografik promosi program bimbingan belajar terpadu.",
+      "Dalam infografik tersebut ditampilkan rincian jadwal belajar, kuota maksimal tiap kelas kecil, serta fasilitas modul latihan soal berbasis digital. Pengelola menekankan pendampingan personal agar setiap siswa memahami konsep dasar secara mendalam, bukan sekadar menghafal rumus.",
+      "<div class='visual-poster-card bg-gradient-to-br from-blue-900 to-indigo-900 text-white'><div class='flex justify-between items-center border-b border-blue-400 pb-2 mb-3'><span class='bg-amber-400 text-slate-950 font-extrabold px-2.5 py-0.5 rounded text-xs'>INFO PENDIDIKAN</span><span class='text-xs text-blue-200'>Tahun Ajaran 2026/2027</span></div><h4 class='text-xl font-extrabold text-amber-300 mb-1'>RUMAH BELAJAR CAKRAWALA SLEMAN</h4><p class='text-sm text-blue-100 mb-3'>Program Intensif Literasi Membaca, Numerasi, &amp; Sains Kelas VII–IX SMP</p><div class='grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-blue-950/70 p-3 rounded-lg border border-blue-700'><div>• <strong>Kapasitas Kelas:</strong> Maksimal 8 siswa/kelas</div><div>• <strong>Jadwal:</strong> Senin–Kamis (15.30–17.00 WIB)</div><div>• <strong>Fasilitas:</strong> Modul Cetak + Bank Soal Daring</div><div>• <strong>Promo Khusus:</strong> Gratis biaya pendaftaran bagi pendaftar sebelum 15 Desember 2026</div></div><p class='text-xs text-amber-200 mt-3 font-semibold'>Lokasi: Jl. Ringroad Utara No. 45, Condongcatur, Sleman • WA: 0812-3456-7890</p></div>",
+      "Infografik tersebut dipasang di papan pengumuman pusat kegiatan siswa dan dibagikan melalui buletin elektronik orang tua murid. Tampilan visual yang kontras memudahkan calon peserta memahami ketentuan program dalam sekali baca.",
+      "Melalui informasi yang terstruktur, orang tua dan siswa dapat mempertimbangkan kesesuaian jadwal bimbingan dengan kegiatan ekstrakurikuler di sekolah sebelum melakukan pendaftaran."
+    ],
+    question: "Pernyataan yang paling sesuai dengan isi iklan/infografik pada wacana tersebut adalah ....",
+    options: [
+      "Pendaftar yang mendaftar sebelum tanggal 15 Desember 2026 dibebaskan dari biaya pendaftaran program.",
+      "Setiap kelompok belajar menampung hingga dua puluh lima siswa SMP agar diskusi kelas berlangsung ramai.",
+      "Kegiatan bimbingan belajar dilaksanakan setiap hari Sabtu dan Minggu pagi mulai pukul 08.00 WIB.",
+      "Program intensif tersebut hanya dibuka khusus bagi siswa kelas IX yang akan menempuh ujian akhir."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Pada kartu infografik tertera jelas: <em>'Promo Khusus: Gratis biaya pendaftaran bagi pendaftar sebelum 15 Desember 2026'</em>. Opsi B salah (maksimal 8 siswa/kelas), opsi C salah (Senin–Kamis 15.30–17.00 WIB), dan opsi D salah (untuk kelas VII–IX SMP)."
+  },
+  {
+    num: 20,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menganalisis pesan yang ingin disampaikan dalam iklan, slogan, atau poster.",
+    passageTitle: "Kampanye Konservasi Air Bersih di Lingkungan Sekolah",
+    paragraphs: [
+      "Musim kemarau panjang sering kali menyebabkan penurunan debit air sumur di beberapa sekolah yang berada di wilayah perbukitan. Sementara itu, kebiasaan membiarkan keran air menetes setelah berwudu atau mencuci tangan masih kerap dijumpai di area sanitasi.",
+      "Untuk membangun kesadaran kolektif warga sekolah, tim kader Adiwiyata merancang poster edukasi yang ditempel tepat di atas cermin ruang cuci tangan dan area tempat wudu.",
+      "<div class='visual-poster-card bg-cyan-50 text-slate-900 border-cyan-800'><div class='text-xs font-extrabold uppercase tracking-wider text-cyan-800 mb-1'>Gerakan Sekolah Hemat Air</div><h4 class='text-2xl font-extrabold text-cyan-950 mb-2'>“SETETES AIR YANG KAU TUTUP HARI INI, MENJADI SUMBER KEHIDUPAN ESOK HARI!”</h4><p class='text-sm text-slate-700 mb-2'>Pastikan keran tertutup rapat setelah digunakan. Laporkan segera kepada petugas jika menemukan pipa bocor.</p><div class='inline-block bg-cyan-800 text-white text-xs font-bold px-3 py-1 rounded-full'>Kader Adiwiyata SMP Kabupaten Sleman</div></div>",
+      "Pemilihan warna biru laut dan ilustrasi tetesan air yang jatuh ke telapak tangan hijau dirancang untuk menggugah empati pembaca secara langsung saat mereka menggunakan fasilitas air.",
+      "Sejak poster tersebut terpasang, siswa terlihat lebih teliti memutar tuas keran hingga rapat sebelum meninggalkan area kamar mandi maupun tempat wudu."
+    ],
+    question: "Pesan utama yang ingin disampaikan melalui poster kampanye tersebut adalah ....",
+    options: [
+      "mengajak warga sekolah membiasakan perilaku hemat air dengan menutup keran rapat dan peduli terhadap kebocoran pipa",
+      "melarang siswa mencuci tangan dan berwudu di lingkungan sekolah selama musim kemarau berlangsung",
+      "mewajibkan seluruh siswa membawa galon air minum sendiri dari rumah untuk kebutuhan kebersihan kelas",
+      "mempromosikan produk keran air otomatis terbaru buatan siswa ekstrakurikuler karya ilmiah remaja"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut mengajak pembaca menghargai setiap tetes air dengan cara menutup keran rapat setelah dipakai serta segera melaporkan apabila ada pipa bocor demi keberlangsungan sumber kehidupan di masa depan."
+  },
+  {
+    num: 21,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PGK",
+    indicator: "Disajikan ilustrasi permasalahan, analisis solusi dari permasalahan yang disajikan.",
+    passageTitle: "Permasalahan Penumpukan Sampah Kemasan di Acara Pentas Seni Sekolah",
+    paragraphs: [
+      "Setiap tahun, OSIS SMP Cendekia Sleman menyelenggarakan Pentas Seni dan Bazar Kewirausahaan Siswa yang dihadiri lebih dari delapan ratus penonton, terdiri atas siswa, guru, dan orang tua. Acara ini selalu berlangsung meriah dengan puluhan stan kuliner kreatif karya siswa.",
+      "Namun, pada penyelenggaraan tahun lalu, panitia menghadapi masalah serius berupa menumpuknya sampah botol plastik minuman dan kotak makanan sekali pakai di seluruh sudut lapangan. Petugas kebersihan kewalahan mengangkut puluhan kantong sampah tercampur hingga larut malam.",
+      "Selain merusak keindahan lingkungan sekolah, tercampurnya sampah basah dan sampah plastik menyebabkan botol-botol bekas tersebut kotor sehingga tidak laku disetorkan ke bank sampah mitra.",
+      "Menjelang acara pentas seni tahun ini, pengurus OSIS berdiskusi dengan pembina kesiswaan untuk menyusun strategi komunikasi melalui poster imbauan dan aturan bazar ramah lingkungan.",
+      "Panitia ingin memastikan kemeriahan acara tetap terjaga tanpa meninggalkan persoalan limbah yang mencemari lingkungan sekolah."
+    ],
+    question: "Berdasarkan ilustrasi permasalahan di atas, pilih <strong>lebih dari satu</strong> solusi tepat yang dapat diterapkan panitia dan dituangkan ke dalam poster acara! (Pilih 3 jawaban benar)",
+    options: [
+      "Mewajibkan seluruh pengunjung membawa botol minum (tumbler) pribadi dan menyediakan stasiun isi ulang air minum gratis.",
+      "Menyediakan tempat sampah terpilah (organik dan anorganik) di setiap titik strategis serta menugaskan duta kebersihan acara.",
+      "Mewajibkan stan bazar kuliner menggunakan wadah ramah lingkungan atau memberikan potongan harga bagi pembeli yang membawa wadah sendiri.",
+      "Membatalkan seluruh stan kuliner pada pentas seni agar tidak ada satu pun pengunjung yang makan atau minum di sekolah."
+    ],
+    answers: [0, 1, 2],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 3</strong><br>• <strong>Opsi 1, 2, dan 3</strong> merupakan solusi konkret, edukatif, dan berkelanjutan untuk mengatasi timbulan sampah plastik dan ketercampuran sampah tanpa mematikan kreativitas bazar siswa.<br>• <strong>Opsi 4</strong> merupakan tindakan ekstrem yang tidak menyelesaikan tata kelola acara secara konstruktif."
+  },
+  {
+    num: 22,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menganalisis pesan yang ingin disampaikan dalam iklan, slogan, atau poster.",
+    passageTitle: "Slogan Anti-Perundungan (Anti-Bullying) di Lingkungan Pelajar",
+    paragraphs: [
+      "Suasana belajar yang aman, ramah, dan saling menghargai merupakan hak setiap peserta didik di sekolah. Candaan yang berlebihan, ejekan fisik, maupun pengucilan di media sosial dapat melukai kesehatan mental teman sebaya.",
+      "Dalam rangka pekan penguatan karakter Profil Pelajar Pancasila, seluruh kelas diminta membuat slogan pendek yang mudah diingat dan mampu menggerakkan empati antarsiswa.",
+      "<div class='visual-poster-card bg-amber-50 text-slate-900 border-amber-700 text-center'><span class='text-xs font-bold uppercase tracking-widest text-amber-800'>Slogan Duta Karakter SMP Sleman</span><h4 class='text-2xl sm:text-3xl font-extrabold text-slate-900 my-2'>“KATA-KATAMU ADALAH CERMIN HATIMU: RANGKUL TEMAN, HENTIKAN PERUNDUNGAN!”</h4><p class='text-sm text-slate-700'>Satu kalimat dukungan mampu menyelamatkan rasa percaya diri sahabatmu.</p></div>",
+      "Slogan tersebut dicetak dalam bentuk spanduk memanjang dan dipasang di gerbang utama sekolah agar terbaca oleh seluruh warga sekolah setiap pagi.",
+      "Keberadaan pesan singkat namun tegas itu diharapkan menjadi pengingat harian agar siswa selalu menjaga ucapan maupun perilaku di dunia nyata dan dunia maya."
+    ],
+    question: "Pesan utama yang terkandung dalam slogan pada wacana di atas adalah ....",
+    options: [
+      "mengajak siswa menjaga ucapan yang santun dan membangun solidaritas untuk menghentikan segala bentuk perundungan",
+      "meminta siswa agar tidak banyak berbicara di dalam kelas supaya suasana pembelajaran selalu hening",
+      "mengingatkan siswa bahwa prestasi akademik jauh lebih penting daripada menjalin persahabatan di sekolah",
+      "melarang siswa menggunakan media sosial selama jam istirahat berlangsung di lingkungan sekolah"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Slogan <em>'Kata-katamu adalah cermin hatimu: rangkul teman, hentikan perundungan!'</em> menekankan tanggung jawab menjaga ucapan yang baik serta mengajak siswa bersolidaritas menolak perundungan."
+  },
+  {
+    num: 23,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menganalisis kalimat yang mewakili iklan atau slogan (kalimat persuasif/imperatif).",
+    passageTitle: "Promosi Koperasi Siswa 'Mandiri Jaya'",
+    paragraphs: [
+      "Koperasi Siswa 'Mandiri Jaya' di SMP Negeri wilayah Godean menyediakan berbagai perlengkapan alat tulis, seragam atribut sekolah, hingga buku referensi latihan ujian dengan harga ramah di kantong pelajar.",
+      "Seluruh keuntungan usaha koperasi dikembalikan kepada anggota dalam bentuk sisa hasil usaha pada akhir tahun ajaran sekaligus menjadi sarana praktik kewirausahaan bagi siswa pengurus.",
+      "Untuk menarik minat warga sekolah agar berbelanja di koperasi sendiri daripada membeli di luar gerbang sekolah, pengurus membuat poster promosi yang dipasang di papan pengumuman setiap lorong kelas.",
+      "Dalam poster tersebut, pengurus merancang kalimat ajakan yang santun, ringkas, dan menonjolkan keunggulan berbelanja di koperasi sekolah.",
+      "Penggunaan kalimat persuasif yang tepat diharapkan mampu meningkatkan omzet koperasi sekaligus melatih kemandirian ekonomi warga sekolah."
+    ],
+    question: "Kalimat persuasif yang paling tepat untuk mewakili iklan Koperasi Siswa 'Mandiri Jaya' berdasarkan ilustrasi tersebut adalah ....",
+    options: [
+      "Lengkapi kebutuhan sekolahmu di Koperasi Siswa Mandiri Jaya—harga bersahabat, kualitas terjamin, dan menyejahterakan kita bersama!",
+      "Koperasi Siswa Mandiri Jaya terletak di sebelah barat ruang guru dan dibuka setiap hari Senin sampai Sabtu pukul 07.00 WIB.",
+      "Siswa yang tidak membeli buku tulis di koperasi sekolah akan dikenai sanksi administratif oleh pengurus OSIS.",
+      "Setiap akhir tahun ajaran, pengurus koperasi selalu menyusun laporan keuangan untuk dipertanggungjawabkan dalam rapat anggota."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat pada opsi A bersifat persuasif (membujuk/mengajak secara halus dengan menonjolkan manfaat: harga bersahabat, kualitas terjamin, menyejahterakan bersama). Opsi B dan D hanya kalimat berita/informatif, sedangkan opsi C bersifat memaksa/mengancam."
+  },
+  {
+    num: 24,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menganalisis pesan yang ingin disampaikan dalam iklan, slogan, atau poster.",
+    passageTitle: "Poster Keselamatan Berkendara bagi Pelajar",
+    paragraphs: [
+      "Kepolisian Resor Kota Sleman bersama Dinas Perhubungan rutin mengadakan sosialisasi tertib berlalu lintas ke sekolah-sekolah menengah pertama. Kegiatan ini dilatarbelakangi masih ditemukannya pelajar di bawah umur yang nekat mengendarai sepeda motor ke sekolah tanpa surat izin mengemudi.",
+      "Selain belum cukup umur secara hukum, emosi remaja yang masih labil sering memicu pelanggaran seperti tidak memakai helm berstandar SNI dan berboncengan lebih dari dua orang.",
+      "<div class='visual-poster-card bg-rose-50 text-slate-900 border-rose-800'><div class='flex items-center justify-between mb-2'><span class='bg-rose-700 text-white text-xs font-bold px-2.5 py-1 rounded'>KAMPANYE KESELAMATAN JALAN</span><span class='text-xs font-bold text-rose-800'>Sayangi Masa Depanmu</span></div><h4 class='text-xl sm:text-2xl font-extrabold text-rose-950 mb-2'>BELUM CUKUP UMUR? JANGAN PAKSAKAN NAIK MOTOR!</h4><p class='text-sm text-slate-800'>Gunakan angkutan umum, sepeda kayuh, atau layanan antar-jemput orang tua. Keselamatan di jalan adalah kunci meraih cita-citamu.</p></div>",
+      "Poster tersebut dibagikan kepada setiap kelas untuk dipasang di sudut informasi agar menjadi pengingat bagi siswa maupun orang tua.",
+      "Dengan adanya edukasi visual tersebut, diharapkan angka pelanggaran lalu lintas di kalangan remaja dapat ditekan secara signifikan."
+    ],
+    question: "Pesan utama yang ingin disampaikan melalui poster keselamatan lalu lintas tersebut adalah ....",
+    options: [
+      "mengimbau pelajar yang belum cukup umur agar tidak mengendarai sepeda motor demi keselamatan dan masa depan mereka",
+      "mewajibkan seluruh siswa SMP membeli sepeda balap baru agar dapat berangkat ke sekolah tepat waktu",
+      "melarang orang tua mengantar anak-anak mereka ke gerbang sekolah menggunakan kendaraan roda dua",
+      "menginformasikan jadwal pembuatan surat izin mengemudi massal bagi siswa kelas VIII di kantor polisi"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster secara tegas mengajak pelajar yang belum cukup umur untuk tidak memaksakan diri mengendarai sepeda motor dan beralih ke moda yang aman (angkutan umum, sepeda kayuh, atau antar-jemput orang tua)."
+  },
+  {
+    num: 25,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menyimpulkan isi infografik.",
+    passageTitle: "Infografik Pemanfaatan Gawai Sehat bagi Remaja",
+    paragraphs: [
+      "Perkembangan teknologi digital membuat gawai menjadi bagian yang tidak terpisahkan dari aktivitas belajar remaja masa kini. Namun, penggunaan gawai tanpa batasan waktu dapat menurunkan kualitas tidur, konsentrasi belajar, dan kesehatan mata.",
+      "Unit Kesehatan Sekolah (UKS) bersama guru Bimbingan Konseling merilis infografik panduan penggunaan gawai sehat yang dipasang di lobi utama sekolah.",
+      "<div class='visual-poster-card bg-emerald-50 text-slate-900 border-emerald-800'><h4 class='text-xl font-extrabold text-emerald-950 border-b-2 border-emerald-700 pb-2 mb-3'>ATURAN EMAS PENGGUNAAN GAWAI SEHAT REMAJA (20-20-20 &amp; ZONA BEBAS LAYAR)</h4><ul class='text-sm space-y-1.5 text-slate-800'><li><strong>1. Aturan 20-20-20:</strong> Setiap 20 menit menatap layar, alihkan pandangan sejauh 20 kaki (6 meter) selama 20 detik.</li><li><strong>2. Batas Hiburan:</strong> Maksimal 2 jam per hari di luar kebutuhan tugas sekolah.</li><li><strong>3. Zona Bebas Gawai:</strong> Meja makan keluarga dan 1 jam sebelum waktu tidur malam.</li><li><strong>4. Saring Sebelum Sebar:</strong> Pastikan kebenaran informasi sebelum membagikan ulang di media sosial.</li></ul></div>",
+      "Melalui infografik tersebut, siswa diajak untuk mengendalikan teknologi secara bijak, bukan justru dikendalikan oleh notifikasi aplikasi hiburan.",
+      "Penerapan kebiasaan digital sehat terbukti membantu siswa lebih bugar saat mengikuti pelajaran pada pagi hari."
+    ],
+    question: "Simpulan yang paling tepat berdasarkan keseluruhan isi infografik pada wacana tersebut adalah ....",
+    options: [
+      "penggunaan gawai oleh remaja perlu diatur melalui istirahat mata berkala, pembatasan durasi hiburan, zona bebas layar, serta literasi saring informasi",
+      "remaja dilarang keras menggunakan gawai untuk mengerjakan tugas sekolah karena dapat merusak kesehatan mata secara permanen",
+      "aturan 20-20-20 mengharuskan siswa menatap layar gawai selama dua puluh jam setiap minggu di meja makan keluarga",
+      "kualitas tidur remaja hanya dapat dijaga dengan cara mematikan seluruh jaringan internet di lingkungan rumah sepanjang hari"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Simpulan merangkum keempat poin utama infografik secara menyeluruh dan proporsional (istirahat mata 20-20-20, batas hiburan 2 jam, zona bebas gawai saat makan & sebelum tidur, serta saring sebelum sebar)."
+  },
+  {
+    num: 26,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Lomba Cipta Cerpen dan Puisi Tingkat SMP se-Sleman",
+    paragraphs: [
+      "Dalam rangka memperingati Bulan Bahasa dan Sastra setiap bulan Oktober, Musyawarah Guru Mata Pelajaran (MGMP) Bahasa Indonesia Kabupaten Sleman menyelenggarakan Festival Literasi Pelajar.",
+      "Salah satu cabang lomba yang paling diminati adalah lomba cipta cerita pendek dan puisi bertema kearifan lokal lereng Merapi.",
+      "<div class='visual-poster-card bg-indigo-950 text-white border-amber-400'><div class='text-xs font-bold text-amber-400 uppercase tracking-widest mb-1'>Festival Literasi Pelajar Kab. Sleman 2026</div><h4 class='text-2xl font-extrabold text-white mb-2'>TUANGKAN IMAJINASIMU, ABADIKAN BUDAYA MERAPI DALAM KARYA SASTRA!</h4><p class='text-sm text-indigo-200 mb-2'>Terbuka bagi seluruh siswa SMP/MTs Negeri dan Swasta se-Kabupaten Sleman. Karya orisinal, belum pernah dipublikasikan, dan dikirim paling lambat 20 Oktober 2026.</p><span class='inline-block bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1 rounded'>Raih Piala Dinas Pendidikan &amp; Antologi Cetak!</span></div>",
+      "Poster digital tersebut disebarkan melalui situs resmi sekolah dan grup komunikasi pembina literasi di seluruh kapanewon.",
+      "Antusiasme peserta terlihat dari ratusan naskah karya siswa yang mulai masuk sejak minggu pertama pendaftaran dibuka."
+    ],
+    question: "Kalimat yang paling tepat mewakili keseluruhan isi poster pada wacana di atas adalah ....",
+    options: [
+      "Ajakan bagi seluruh pelajar SMP/MTs se-Kabupaten Sleman untuk mengirimkan karya sastra orisinal bertema budaya Merapi pada Festival Literasi Pelajar 2026.",
+      "Pengumuman hasil pemenang lomba membaca puisi tingkat kabupaten yang diselenggarakan oleh Dinas Kebudayaan Provinsi DIY.",
+      "Imbauan kepada para guru Bahasa Indonesia di Sleman agar mewajibkan pembelian buku antologi cerpen karya sastrawan nasional.",
+      "Pemberitahuan penundaan jadwal pengiriman naskah cerpen dan puisi hingga akhir bulan November 2026 karena kendala teknis."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat pada opsi A merangkum sasaran peserta (pelajar SMP/MTs se-Sleman), jenis kegiatan (lomba karya sastra orisinal bertema budaya Merapi), dan nama acara (Festival Literasi Pelajar 2026) secara tepat."
+  },
+  {
+    num: 27,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Mengidentifikasi perbedaan/ciri iklan, slogan, dan poster.",
+    passageTitle: "Memahami Media Promosi dan Kampanye Publik",
+    paragraphs: [
+      "Dalam kehidupan sehari-hari, kita sering menjumpai berbagai media informasi yang bertujuan membujuk, mengingatkan, atau menawarkan sesuatu kepada khalayak luas. Tiga bentuk media yang paling sering digunakan adalah iklan, slogan, dan poster.",
+      "Meskipun ketiganya sama-sama bersifat persuasif, masing-masing memiliki karakteristik penyajian yang berbeda. Iklan umumnya memadukan unsur teks, gambar, gerak, maupun suara untuk menawarkan barang atau jasa melalui media cetak maupun elektronik.",
+      "Sementara itu, slogan mengutamakan kekuatan rangkaian kata-kata singkat yang padat makna, ritmis, dan mudah diingat untuk menanamkan semangat atau prinsip tertentu tanpa bergantung pada ilustrasi gambar yang rumit.",
+      "Adapun poster lebih mengandalkan perpaduan desain grafis visual yang mencolok dengan teks singkat berhuruf besar yang dipajang di tempat-tempat strategis agar menarik perhatian orang yang melintas.",
+      "Pemahaman mengenai ciri khas ketiga media tersebut membantu siswa memilih bentuk publikasi yang paling efektif sesuai dengan tujuan pesan yang hendak disampaikan."
+    ],
+    question: "Berdasarkan teks tersebut, perbedaan mendasar antara <strong>slogan</strong> dan <strong>poster</strong> terletak pada ....",
+    options: [
+      "slogan mengutamakan kekuatan rangkaian kata singkat yang padat makna, sedangkan poster memadukan desain grafis visual yang mencolok dengan teks di tempat umum",
+      "slogan selalu ditayangkan melalui siaran televisi berbayar, sedangkan poster hanya boleh disebarkan melalui siaran radio lokal",
+      "slogan bertujuan menjual produk perdagangan komersial, sedangkan poster tidak pernah memuat pesan ajakan kepada masyarakat",
+      "slogan menggunakan paragraf panjang minimal lima ratus kata, sedangkan poster sama sekali tidak menggunakan unsur tulisan"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Paragraf 3 dan 4 menjelaskan bahwa <strong>slogan</strong> mengutamakan rangkaian kata singkat padat makna tanpa bergantung pada gambar rumit, sedangkan <strong>poster</strong> mengandalkan perpaduan desain grafis visual mencolok dan teks singkat yang dipajang di tempat strategis."
+  },
+  {
+    num: 28,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan makna kata yang berhubungan dengan kesehatan dalam teks iklan/poster.",
+    passageTitle: "Poster Pencegahan Anemia pada Remaja Putri dan Putra",
+    paragraphs: [
+      "Masa remaja merupakan fase pertumbuhan fisik dan perkembangan kognitif yang berlangsung sangat pesat. Pada fase ini, kebutuhan zat besi dalam tubuh meningkat tajam untuk mendukung pembentukan sel darah merah yang sehat.",
+      "Guna mencegah gejala mudah lelah, pusing, dan sulit berkonsentrasi saat belajar di kelas, Puskesmas bersama tim kesehatan sekolah memasang poster edukasi gizi seimbang di setiap ruang kelas VIII.",
+      "<div class='visual-poster-card bg-red-50 text-slate-900 border-red-800'><h4 class='text-xl font-extrabold text-red-900 mb-2'>CEGAH ANEMIA SEJAK DINI, WUJUDKAN REMAJA PRESTASI!</h4><p class='text-sm text-slate-800 mb-2'>Konsumsi makanan kaya zat besi (hati ayam, daging, bayam, kacang-kacangan) serta minum Tablet Tambah Darah (TTD) sesuai anjuran petugas kesehatan.</p><p class='text-xs font-bold text-red-800'>Tubuh bugar, kadar hemoglobin terjaga, belajar pun makin fokus!</p></div>",
+      "Melalui kampanye tersebut, siswa diajak mengenali pentingnya nutrisi mikro bagi kelancaran distribusi oksigen ke seluruh jaringan otak dan tubuh.",
+      "Program pemberian tablet tambah darah secara berkala di sekolah pun berjalan lebih lancar karena siswa memahami manfaat medisnya."
+    ],
+    question: "Makna kata <strong>hemoglobin</strong> yang terdapat pada poster kesehatan tersebut adalah ....",
+    options: [
+      "protein kaya zat besi di dalam sel darah merah yang berfungsi mengikat dan mengangkut oksigen ke seluruh tubuh",
+      "lapisan lemak pelindung di bawah kulit yang berfungsi menjaga suhu tubuh tetap hangat saat cuaca dingin",
+      "enzim pencernaan di dalam lambung yang bertugas memecah karbohidrat kompleks menjadi gula sederhana",
+      "cairan bening di dalam rongga sendi yang mencegah terjadinya gesekan antartulang saat berolahraga"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Dalam bidang kesehatan, <strong>hemoglobin</strong> adalah protein mengandung zat besi dalam sel darah merah (eritrosit) yang bertugas membawa oksigen dari paru-paru ke seluruh jaringan tubuh, termasuk otak."
+  },
+  {
+    num: 29,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan pernyataan yang sesuai dengan iklan yang disajikan.",
+    passageTitle: "Iklan Pelatihan Keterampilan Desain Grafis Pemula",
+    paragraphs: [
+      "Keterampilan mengolah komunikasi visual menjadi salah satu bekal penting bagi pelajar di era kreatif saat ini. Banyak kegiatan organisasi sekolah membutuhkan kemampuan merancang poster kegiatan, buletin digital, dan presentasi yang menarik.",
+      "Sebuah sanggar kreatif muda di kawasan Ngaglik, Sleman, membuka kelas akhir pekan khusus pelajar SMP yang ingin mempelajari dasar-dasar tata letak dan tipografi.",
+      "<div class='visual-poster-card bg-slate-900 text-white border-teal-400'><div class='flex justify-between items-center mb-2'><span class='bg-teal-400 text-slate-950 font-extrabold text-xs px-2.5 py-0.5 rounded'>KELAS KREATIF PELAJAR</span><span class='text-xs text-teal-300'>Kuota Terbatas: 15 Peserta</span></div><h4 class='text-xl font-extrabold text-teal-300 mb-1'>BENGKEL DESAIN VISUAL &amp; POSTER EDUKASI</h4><p class='text-sm text-slate-200 mb-3'>Belajar dasar tipografi, komposisi warna, dan pembuatan infografik menggunakan perangkat lunak gratis berbasis peramban.</p><div class='text-xs text-slate-300 space-y-1 border-t border-slate-700 pt-2'><p>• <strong>Waktu:</strong> Setiap Sabtu (4 kali pertemuan), pukul 09.00–11.30 WIB</p><p>• <strong>Syarat:</strong> Membawa laptop pribadi dan kartu pelajar aktif</p><p>• <strong>Kontak Pendaftaran:</strong> Sanggar Rupa Merapi, Jl. Palagan Tentara Pelajar Km 9</p></div></div>",
+      "Iklan tersebut dimuat di majalah dinding sekolah dan mendapat sambutan positif dari pengurus OSIS bidang publikasi dan dokumentasi.",
+      "Informasi yang jelas mengenai prasyarat perangkat dan durasi pertemuan memudahkan calon peserta mempersiapkan diri sebelum mendaftar."
+    ],
+    question: "Pernyataan yang sesuai dengan isi iklan pelatihan pada wacana tersebut adalah ....",
+    options: [
+      "Peserta pelatihan diwajibkan membawa laptop pribadi serta menunjukkan kartu pelajar yang masih aktif.",
+      "Pelatihan desain grafis diselenggarakan setiap hari Minggu sore selama delapan kali pertemuan penuh.",
+      "Peserta harus membeli lisensi perangkat lunak berbayar mahal sebelum mengikuti pertemuan pertama.",
+      "Kelas kreatif tersebut terbuka untuk masyarakat umum tanpa pembatasan jumlah kuota peserta."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Pada bagian <em>Syarat</em> dalam iklan tercantum jelas: <em>'Membawa laptop pribadi dan kartu pelajar aktif'</em>. Opsi B salah (setiap Sabtu, 4 kali pertemuan), opsi C salah (perangkat lunak gratis), dan opsi D salah (khusus pelajar, kuota terbatas 15 peserta)."
+  },
+  {
+    num: 30,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Gemar Membaca di Sudut Baca Kelas",
+    paragraphs: [
+      "Setiap ruang kelas di SMP Tunas Harapan Sleman dilengkapi sebuah rak buku minimalis di sudut belakang yang dinamai Sudut Baca Kelas. Koleksi bukunya berasal dari sumbangan sukarela siswa dan peminjaman bergilir dari perpustakaan utama.",
+      "Agar sudut baca tersebut tidak sekadar menjadi pajangan, wali kelas bersama pengurus kelas memasang poster motivasi membaca tepat di atas rak buku.",
+      "<div class='visual-poster-card bg-amber-100 text-slate-900 border-amber-900 text-center'><h4 class='text-xl sm:text-2xl font-extrabold text-amber-950 mb-2'>BUKU ADALAH JENDELA DUNIA: LUANGKAN 15 MENIT SETIAP HARI SEBELUM BEL BERBUNYI!</h4><p class='text-sm text-slate-800'>Ambil satu buku favoritmu, baca dengan tenang, dan kembalikan rapi pada tempatnya.</p></div>",
+      "Poster dengan latar warna krem hangat tersebut mengajak siswa memanfaatkan waktu luang pagi hari untuk memperkaya kosakata dan wawasan.",
+      "Kebiasaan membaca lima belas menit setiap pagi terbukti meningkatkan kelancaran siswa dalam menyusun ringkasan maupun tanggapan bacaan."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana tersebut adalah ....",
+    options: [
+      "Ajakan kepada siswa untuk membiasakan membaca buku selama lima belas menit setiap pagi dan merawat kerapian koleksi sudut baca.",
+      "Perintah kepada ketua kelas untuk mencatat nama siswa yang terlambat datang ke sekolah sebelum bel masuk berbunyi.",
+      "Imbauan agar seluruh siswa membawa pulang koleksi buku sudut baca selama libur kenaikan kelas berlangsung.",
+      "Pemberitahuan mengenai jadwal penggantian rak buku kayu di seluruh ruang kelas VIII pada akhir semester."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut secara jelas mengajak siswa meluangkan 15 menit setiap hari sebelum bel berbunyi untuk membaca buku dan mengembalikannya dengan rapi ke tempat semula."
+  },
+  {
+    num: 31,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan jenis iklan yang sesuai dengan ilustrasi yang disajikan (komersial, layanan masyarakat, pemberitahuan).",
+    passageTitle: "Kampanye Pencegahan Demam Berdarah Dengue (DBD)",
+    paragraphs: [
+      "Memasuki peralihan musim dari kemarau ke penghujan, genangan air hujan pada barang bekas di sekitar halaman rumah berpotensi menjadi tempat berkembang biaknya nyamuk <em>Aedes aegypti</em>.",
+      "Untuk melindungi kesehatan masyarakat, Dinas Kesehatan Kabupaten Sleman bekerja sama dengan puskesmas dan sekolah-sekolah menyebarkan iklan edukasi melalui media cetak dan papan informasi publik.",
+      "<div class='visual-poster-card bg-sky-50 text-slate-900 border-sky-800'><div class='text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1'>Gerakan Serentak Jumat Bersih</div><h4 class='text-xl font-extrabold text-sky-950 mb-2'>WASPADA DEMAM BERDARAH! TERAPKAN 3M PLUS DI RUMAH &amp; SEKOLAH</h4><p class='text-sm text-slate-800'>1. Menguras tempat penampungan air secara rutin.<br>2. Menutup rapat wadah penyimpanan air.<br>3. Mendaur ulang barang bekas yang berpotensi menampung air hujan.</p></div>",
+      "Iklan tersebut tidak memungut biaya sepeser pun dari pembaca dan sama sekali tidak menawarkan produk komersial tertentu.",
+      "Tujuan utamanya adalah membangun kesadaran publik demi menjaga keselamatan dan kesehatan bersama di lingkungan tempat tinggal."
+    ],
+    question: "Berdasarkan isi dan tujuannya, ilustrasi iklan pada wacana tersebut termasuk jenis iklan ....",
+    options: [
+      "layanan masyarakat, karena bertujuan memberikan edukasi dan menggugah kepedulian publik terhadap pencegahan penyakit tanpa mencari keuntungan materi",
+      "komersial (niaga), karena menawarkan jasa penyemprotan nyamuk berbayar kepada pemilik rumah mewah",
+      "pemberitahuan duka cita, karena menyampaikan kabar kehilangan anggota masyarakat akibat wabah penyakit",
+      "lowongan pekerjaan, karena mencari tenaga kesehatan sukarelawan untuk ditempatkan di puskesmas"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br><strong>Iklan layanan masyarakat</strong> adalah iklan yang bersifat nonkomersial (tidak mencari keuntungan finansial) dan bertujuan menyosialisasikan program edukasi, kesehatan, atau kepedulian sosial kepada masyarakat luas."
+  },
+  {
+    num: 32,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Gerakan Menanam Pohon di Lahan Kritis",
+    paragraphs: [
+      "Kelestarian sumber mata air di kawasan lereng gunung sangat bergantung pada tutupan vegetasi pohon berakar kuat di daerah tangkapan hujan. Penebangan liar tanpa penanaman kembali dapat memicu kekeringan pada musim kemarau.",
+      "Kelompok Pencinta Alam Pelajar Sleman mengadakan kegiatan bakti lingkungan bertajuk 'Satu Pelajar Satu Pohon' yang dipublikasikan melalui poster di mading sekolah.",
+      "<div class='visual-poster-card bg-green-900 text-white border-lime-400'><h4 class='text-2xl font-extrabold text-lime-300 mb-2'>TANAM HARI INI, WARISKAN UDARA SEJUK &amp; MATA AIR JERNIH UNTUK MASA DEPAN!</h4><p class='text-sm text-green-100'>Mari bergabung dalam aksi penanaman 500 bibit pohon beringin, gayam, dan trembesi di kawasan hulu sungai pada Minggu, 13 Desember 2026.</p></div>",
+      "Poster tersebut menampilkan ilustrasi tangan yang menopang tunas pohon hijau dengan latar pegunungan biru.",
+      "Pesan visual dan verbal yang selaras berhasil mengajak ratusan pelajar mendaftarkan diri sebagai relawan penanam pohon."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana di atas adalah ....",
+    options: [
+      "Ajakan kepada pelajar untuk berpartisipasi menanam bibit pohon di kawasan hulu sungai demi menjaga kelestarian udara dan mata air masa depan.",
+      "Pemberitahuan mengenai larangan mendaki gunung bagi seluruh kelompok pencinta alam pelajar selama bulan Desember 2026.",
+      "Penawaran penjualan bibit pohon beringin dan trembesi dengan harga diskon khusus bagi pemilik kebun pribadi.",
+      "Laporan pertanggungjawaban dana kegiatan reboisasi hutan lindung yang telah dilaksanakan pada tahun lalu."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut berisi ajakan langsung kepada pembaca/pelajar untuk ikut serta dalam aksi penanaman 500 bibit pohon di hulu sungai sebagai investasi kelestarian udara dan mata air."
+  },
+  {
+    num: 33,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan perbedaan dua ilustrasi iklan/poster yang disajikan (analisis keefektifan iklan).",
+    passageTitle: "Perbandingan Dua Rancangan Poster Hemat Energi Listrik",
+    paragraphs: [
+      "Dalam proyek pembelajaran Bahasa Indonesia Bab 2, dua kelompok siswa kelas VIII merancang poster kampanye hemat energi listrik untuk ditempel di dekat sakelar lampu ruang kelas.",
+      "Kelompok A membuat <strong>Poster 1</strong> dengan latar kuning cerah, ikon bola lampu padam yang tegas, serta tulisan besar berbunyi: <em>'MATIKAN LAMPU &amp; KIPAS ANGIN SAAT MENINGGALKAN KELAS — HEMAT ENERGI, SELAMATKAN BUMI!'</em>",
+      "Sementara itu, Kelompok B membuat <strong>Poster 2</strong> yang berisi tiga paragraf penjelasan panjang mengenai sejarah penemuan listrik, rumus perhitungan daya watt, dan tarif dasar listrik nasional yang dicetak menggunakan huruf kecil berwarna abu-abu muda di atas kertas putih.",
+      "Ketika kedua rancangan tersebut diujicobakan di depan kelas, hampir seluruh siswa langsung menangkap pesan Poster 1 dalam waktu tiga detik, sedangkan Poster 2 dilewati begitu saja karena sulit dibaca dari jarak dua meter.",
+      "Dari hasil uji coba tersebut, siswa belajar bahwa keefektifan poster sangat ditentukan oleh keterbacaan tipografi, kontras warna, dan keringkasan kalimat persuasif."
+    ],
+    question: "Berdasarkan analisis kedua ilustrasi poster pada wacana tersebut, perbedaan utama yang membuat <strong>Poster 1 jauh lebih efektif daripada Poster 2</strong> adalah ....",
+    options: [
+      "Poster 1 menggunakan kontras warna tinggi, ikon visual jelas, dan kalimat imperatif singkat yang mudah dibaca cepat, sedangkan Poster 2 terlalu padat teks panjang berhuruf kecil",
+      "Poster 1 memuat rumus fisika kelistrikan secara lengkap, sedangkan Poster 2 hanya berisi gambar pemandangan alam tanpa tulisan sama sekali",
+      "Poster 1 dicetak pada kertas berukuran sangat kecil untuk disimpan di saku, sedangkan Poster 2 dipasang di baliho jalan raya",
+      "Poster 1 ditujukan khusus bagi petugas teknisi listrik sekolah, sedangkan Poster 2 ditujukan bagi siswa kelas VII"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Paragraf 2–4 membandingkan secara jelas bahwa Poster 1 unggul karena kontras warna (kuning cerah), ikon jelas, dan kalimat singkat berhuruf besar yang langsung terbaca dalam tiga detik, sedangkan Poster 2 tidak efektif karena berisi teks panjang berhuruf kecil dan warna pudar."
+  },
+  {
+    num: 34,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Sarapan Sehat Sebelum Berangkat Sekolah",
+    paragraphs: [
+      "Hasil penjaringan kesehatan awal tahun ajaran menunjukkan bahwa sekitar dua puluh persen siswa sering melewatkan sarapan pagi karena terburu-buru berangkat ke sekolah.",
+      "Akibatnya, beberapa siswa mengalami penurunan konsentrasi belajar pada jam pelajaran kedua dan ketiga serta mengeluh nyeri lambung.",
+      "<div class='visual-poster-card bg-orange-50 text-slate-900 border-orange-700'><h4 class='text-xl sm:text-2xl font-extrabold text-orange-900 mb-2'>JANGAN BIARKAN PERUT KOSONG MENGHAMBAT PRESTASIMU!</h4><p class='text-sm text-slate-800'>Awali pagi dengan sarapan bergizi seimbang (karbohidrat, protein, sayur, dan air putih) agar otak siap menerima pelajaran dengan penuh semangat.</p></div>",
+      "Poster ini dipasang di ruang tunggu penjemputan dan dibagikan dalam buletin kesehatan orang tua siswa.",
+      "Dengan pembiasaan sarapan sehat di rumah, siswa diharapkan memiliki energi yang cukup untuk beraktivitas hingga siang hari."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana tersebut adalah ....",
+    options: [
+      "Imbauan kepada pelajar agar membiasakan sarapan bergizi seimbang setiap pagi sebelum berangkat sekolah demi menjaga fokus dan semangat belajar.",
+      "Larangan bagi siswa untuk membeli makanan ringan di kantin sekolah pada saat jam istirahat pertama berlangsung.",
+      "Promosi paket menu sarapan cepat saji yang dijual oleh restoran waralaba di sekitar jalan utama kabupaten.",
+      "Pemberitahuan mengenai perubahan jadwal masuk jam pelajaran pertama menjadi pukul 08.30 WIB."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut mengajak pelajar agar tidak melewatkan sarapan pagi bergizi seimbang supaya tubuh berenergi dan otak fokus menerima pelajaran."
+  },
+  {
+    num: 35,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan jenis iklan berdasarkan isinya.",
+    passageTitle: "Iklan Pengumuman Perubahan Jadwal Pelayanan Perpustakaan Daerah",
+    paragraphs: [
+      "Perpustakaan Umum Daerah Kabupaten Sleman menjadi salah satu lokasi favorit pelajar SMP untuk mengerjakan tugas kelompok maupun meminjam buku bacaan pada akhir pekan.",
+      "Sehubungan dengan agenda pemeliharaan sistem katalog digital dan penataan ulang rak koleksi lantai dua, pihak pengelola perpustakaan menerbitkan pengumuman resmi di surat kabar lokal serta papan informasi gerbang utama.",
+      "<div class='visual-poster-card bg-slate-100 text-slate-900 border-slate-700'><div class='text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1'>Pengumuman Resmi Layanan Publik</div><h4 class='text-lg sm:text-xl font-extrabold text-slate-900 mb-2'>PEMBERITAHUAN PENYESUAIAN JAM LAYANAN PERPUSTAKAAN DAERAH</h4><p class='text-sm text-slate-800'>Diberitahukan kepada seluruh pemustaka bahwa pada hari Sabtu, 19 Desember 2026, layanan peminjaman buku tutup pukul 12.00 WIB karena pembaruan sistem katalog. Layanan kembali normal pada Senin, 21 Desember 2026.</p></div>",
+      "Melalui publikasi tersebut, masyarakat dan pelajar yang hendak berkunjung dapat menyesuaikan jadwal kedatangan mereka.",
+      "Iklan semacam ini berfokus menyampaikan informasi fakta secara lugas dan objektif kepada khalayak yang berkepentingan."
+    ],
+    question: "Berdasarkan isinya, teks publikasi pada wacana tersebut termasuk jenis iklan ....",
+    options: [
+      "pemberitahuan (pengumuman), karena bertujuan menyampaikan informasi resmi mengenai perubahan jam layanan publik kepada masyarakat",
+      "penawaran niaga, karena membujuk pemustaka untuk membeli buku-buku bekas dengan potongan harga besar",
+      "permintaan kerja, karena mencari pustakawan baru yang menguasai sistem katalog digital perpustakaan",
+      "keluarga, karena berisi ucapan selamat atas peresmian gedung perpustakaan baru di Kabupaten Sleman"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br><strong>Iklan pemberitahuan (pengumuman)</strong> bertujuan memberitahukan suatu hal penting/resmi (seperti perubahan jadwal layanan, rapat, atau kegiatan) kepada khalayak sasaran secara jelas dan lugas."
+  },
+  {
+    num: 36,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Etika Berdiskusi dan Menghargai Pendapat di Kelas",
+    paragraphs: [
+      "Pembelajaran berbasis diskusi kelompok melatih siswa berpikir kritis serta berani mengemukakan gagasan di hadapan teman-temannya. Namun, terkadang perdebatan kecil muncul ketika siswa saling memotong pembicaraan.",
+      "Untuk menciptakan budaya diskusi yang santun dan demokratis, guru Bahasa Indonesia bersama siswa menyepakati aturan main kelas yang dituangkan dalam sebuah poster dinding.",
+      "<div class='visual-poster-card bg-purple-50 text-slate-900 border-purple-800'><h4 class='text-xl sm:text-2xl font-extrabold text-purple-950 mb-2'>BERBEDA PENDAPAT ITU BIASA, SALING MENGHARGAI ITU LUAR BIASA!</h4><p class='text-sm text-slate-800'>Simak pembicara hingga tuntas, sampaikan tanggapan dengan bahasa santun, dan temukan solusi terbaik bersama.</p></div>",
+      "Poster tersebut ditempel di samping papan tulis utama sehingga mudah terlihat setiap kali sesi diskusi kelompok dimulai.",
+      "Suasana diskusi kelas pun berlangsung lebih tertib karena setiap siswa merasa pendapatnya dihargai."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana tersebut adalah ....",
+    options: [
+      "Ajakan kepada siswa untuk menyimak pembicara hingga selesai dan menyampaikan perbedaan pendapat secara santun demi mencapai mufakat.",
+      "Larangan bagi siswa untuk mengajukan pertanyaan maupun sanggahan saat kelompok lain sedang melakukan presentasi.",
+      "Perintah kepada ketua kelompok agar memilih hanya satu orang juru bicara selama satu semester penuh.",
+      "Imbauan agar seluruh tugas diskusi dikerjakan secara individu di rumah tanpa perlu dibahas di dalam kelas."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut menekankan sikap saling menghargai dalam perbedaan pendapat melalui menyimak hingga tuntas, bertutur santun, dan mencari solusi bersama."
+  },
+  {
+    num: 37,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Kebersihan Gigi dan Mulut bagi Pelajar",
+    paragraphs: [
+      "Kesehatan gigi dan mulut sering kali dianggap sepele oleh remaja, padahal gigi berlubang dapat menimbulkan rasa nyeri hebat yang mengganggu aktivitas belajar dan pola makan.",
+      "Dalam kegiatan pemeriksaan kesehatan berkala, dokter gigi puskesmas membagikan poster edukasi perawatan gigi harian kepada seluruh siswa kelas VIII.",
+      "<div class='visual-poster-card bg-teal-50 text-slate-900 border-teal-800'><h4 class='text-xl sm:text-2xl font-extrabold text-teal-950 mb-2'>SENYUM CERIA TANPA GIGI BERLUBANG!</h4><p class='text-sm text-slate-800'>Sikat gigi minimal dua kali sehari (pagi setelah sarapan dan malam sebelum tidur), kurangi makanan manis lengket, serta periksakan gigi setiap 6 bulan sekali.</p></div>",
+      "Ilustrasi sikat gigi ceria dan jadwal waktu menyikat gigi yang tepat memudahkan siswa mengingat langkah-langkah perawatan mandiri.",
+      "Melalui edukasi tersebut, diharapkan kesadaran siswa merawat kesehatan gigi meningkat tanpa harus menunggu sakit gigi terlebih dahulu."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana tersebut adalah ....",
+    options: [
+      "Ajakan untuk merawat kesehatan gigi dengan menyikat gigi secara teratur pagi dan malam, membatasi makanan manis lengket, serta periksa rutin enam bulan sekali.",
+      "Pemberitahuan mengenai pembagian sikat gigi elektrik gratis bagi seluruh warga desa di aula kecamatan.",
+      "Larangan keras mengonsumsi buah-buahan manis seperti salak dan mangga bagi siswa yang memakai kawat gigi.",
+      "Promosi klinik kecantikan gigi yang menawarkan pemutihan gigi instan dalam waktu sepuluh menit."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat pada opsi A merangkum ketiga anjuran kesehatan yang tertulis di dalam poster (sikat gigi pagi setelah sarapan & malam sebelum tidur, kurangi manis lengket, dan periksa tiap 6 bulan)."
+  },
+  {
+    num: 38,
+    bab: "Bab 2: Iklan, Slogan, dan Poster",
+    type: "PG",
+    indicator: "Menentukan kalimat yang mewakili isi poster.",
+    passageTitle: "Poster Bijak Mengelola Uang Saku dan Gemar Menabung",
+    paragraphs: [
+      "Kemampuan mengelola keuangan pribadi sejak usia remaja merupakan keterampilan hidup yang sangat bermanfaat di masa depan. Banyak pelajar menghabiskan seluruh uang sakunya untuk jajan impulsif tanpa menyisihkan sebagian untuk tabungan.",
+      "Melalui program Gerakan Pelajar Gemar Menabung yang bekerja sama dengan bank pembangunan daerah, sekolah memasang poster literasi finansial di papan pengumuman koperasi.",
+      "<div class='visual-poster-card bg-emerald-900 text-white border-amber-400'><h4 class='text-xl sm:text-2xl font-extrabold text-amber-300 mb-2'>SISIHKAN SEBELUM MEMBELANJAKAN: TABUNGAN KECIL HARI INI, BEKAL BESAR MASA DEPAN!</h4><p class='text-sm text-emerald-100'>Bedakan antara kebutuhan dan keinginan. Biasakan menabung minimal 20% dari uang sakumu secara rutin setiap pekan.</p></div>",
+      "Pesan poster tersebut mendorong siswa agar menabung di awal saat menerima uang saku, bukan menunggu uang sisa jajan.",
+      "Sejak kampanye ini berjalan, jumlah siswa yang aktif menabung melalui layanan tabungan pelajar di sekolah meningkat pesat."
+    ],
+    question: "Kalimat yang paling tepat mewakili isi poster pada wacana tersebut adalah ....",
+    options: [
+      "Ajakan kepada pelajar untuk memprioritaskan menabung sejak awal menerima uang saku dan bijak membedakan antara kebutuhan dan keinginan.",
+      "Perintah kepada orang tua siswa agar mengurangi jumlah uang saku harian anak-anak mereka selama satu semester.",
+      "Imbauan agar seluruh siswa menyimpan uang tabungan mereka di dalam laci meja kelas masing-masing.",
+      "Penawaran pinjaman modal usaha berbunga rendah bagi pengurus koperasi siswa yang ingin membuka kantin baru."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Poster tersebut mengajak pelajar menyisihkan uang saku untuk ditabung sejak awal (<em>sisihkan sebelum membelanjakan</em>) serta membiasakan membedakan kebutuhan dengan keinginan."
+  },
+
+  // =========================================================================
+  // BAB 3: ARTIKEL ILMIAH POPULER (NO. 39 - 50)
+  // =========================================================================
+  {
+    num: 39,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan ringkasan teks artikel ilmiah populer.",
+    passageTitle: "Mengapa Pohon Peneduh di Halaman Sekolah Membuat Kelas Lebih Sejuk?",
+    paragraphs: [
+      "Pernahkah kamu merasakan perbedaan suhu udara yang cukup mencolok saat berteduh di bawah rimbunnya pohon ketapang dibandingkan berdiri di tengah lapangan beraspal pada siang hari? Fenomena alami ini bukan sekadar perasaan belaka, melainkan dapat dijelaskan melalui prinsip sains lingkungan.",
+      "Tajuk daun pohon yang rimbun berfungsi sebagai payung alami yang menyerap dan memantulkan sebagian besar radiasi sinar matahari sebelum mencapai permukaan tanah maupun dinding bangunan kelas. Akibatnya, panas yang terperangkap di sekitar gedung sekolah berkurang secara signifikan.",
+      "Selain menghalangi sinar matahari langsung, pepohonan juga melakukan proses transpirasi, yaitu penguapan air melalui pori-pori daun (stomata) ke atmosfer. Proses penguapan ini menyerap energi panas di udara sekitar sehingga menciptakan efek pendinginan alami layaknya mesin penyejuk ruangan.",
+      "Penelitian mikroklimat perkotaan menunjukkan bahwa kawasan sekolah yang memiliki tutupan kanopi pohon memadai dapat memiliki suhu udara 2 hingga 4 derajat celsius lebih rendah dibandingkan kawasan gersang tanpa pepohonan.",
+      "Oleh karena itu, merawat pepohonan yang ada di halaman sekolah bukan hanya memperindah pemandangan, tetapi juga menjadi cara ilmiah yang murah dan berkelanjutan untuk menciptakan ruang belajar yang nyaman dan hemat energi listrik."
+    ],
+    question: "Ringkasan yang paling tepat untuk teks artikel ilmiah populer tersebut adalah ....",
+    options: [
+      "Pohon peneduh di halaman sekolah mampu menurunkan suhu udara sekitar 2–4 derajat celsius melalui penahanan radiasi matahari oleh tajuk daun dan proses transpirasi, sehingga menciptakan ruang belajar yang sejuk serta hemat energi.",
+      "Lapangan beraspal di sekolah selalu terasa lebih panas daripada ruang kelas karena warna aspal yang hitam menyerap seluruh cahaya matahari sepanjang hari.",
+      "Proses transpirasi pada stomata daun hanya terjadi pada pohon ketapang yang ditanam di kawasan perkotaan yang memiliki mesin penyejuk ruangan.",
+      "Sekolah-sekolah di wilayah tropis disarankan mengganti seluruh atap bangunan kelas dengan tajuk pepohonan agar tidak perlu membayar tagihan listrik."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Ringkasan yang baik mencakup gagasan-gagasan utama dari setiap paragraf secara berurutan dan proporsional tanpa mengubah makna asli teks (fungsi tajuk daun, proses transpirasi, penurunan suhu 2–4°C, serta manfaat kenyamanan dan hemat energi)."
+  },
+  {
+    num: 40,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan ide pokok teks artikel ilmiah populer.",
+    passageTitle: "Peran Penting Tidur Malam yang Cukup bagi Daya Ingat Pelajar",
+    paragraphs: [
+      "Banyak pelajar masih menganggap bahwa begadang hingga larut malam demi menyelesaikan tugas atau bermain gim daring tidak berdampak besar asalkan bisa tidur siang keesokan harinya. Padahal, ilmu saraf membuktikan bahwa tidur malam memiliki mekanisme biologis yang tidak dapat digantikan sepenuhnya oleh tidur siang.",
+      "Selama fase tidur nyenyak pada malam hari, otak manusia melakukan proses konsolidasi memori, yakni memindahkan informasi pelajaran yang baru dipelajari dari penyimpanan jangka pendek menuju penyimpanan jangka panjang. Tanpa tidur malam yang berkualitas, materi pelajaran yang dibaca pada sore hari mudah menguap begitu saja.",
+      "Selain memperkuat daya ingat, tidur malam selama 8 hingga 9 jam bagi remaja juga berfungsi membersihkan sisa metabolisme sel-sel otak yang menumpuk selama beraktivitas seharian. Proses pembersihan alami ini membuat pikiran terasa segar dan siap berpikir logis pada pagi harinya.",
+      "Sebaliknya, kebiasaan kurang tidur kronis menyebabkan menurunnya kemampuan memusatkan perhatian, mudah tersinggung, serta lambatnya kecepatan merespons pertanyaan guru di kelas.",
+      "Dengan mengatur jadwal belajar secara teratur pada sore atau awal malam, pelajar dapat memperoleh waktu tidur yang cukup sehingga performa akademik maupun kesehatan mental tetap terjaga optimal."
+    ],
+    question: "Ide pokok paragraf kedua pada teks artikel ilmiah populer tersebut adalah ....",
+    options: [
+      "proses konsolidasi memori pada otak manusia berlangsung selama fase tidur nyenyak di malam hari",
+      "kebiasaan bermain gim daring hingga larut malam menyebabkan nilai ulangan siswa menurun drastis",
+      "tidur siang selama dua jam dapat menggantikan seluruh fungsi biologis tidur malam bagi remaja",
+      "sel-sel otak manusia berhenti bekerja total ketika seseorang sedang tertidur lelap di malam hari"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat utama paragraf kedua berada di awal paragraf: <em>'Selama fase tidur nyenyak pada malam hari, otak manusia melakukan proses konsolidasi memori, yakni memindahkan informasi pelajaran yang baru dipelajari dari penyimpanan jangka pendek menuju penyimpanan jangka panjang.'</em>"
+  },
+  {
+    num: 41,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan perbaikan kalimat menjadi kalimat efektif dalam artikel ilmiah populer.",
+    passageTitle: "Menjaga Hidrasi Tubuh untuk Konsentrasi Belajar di Kelas",
+    paragraphs: [
+      "Tubuh manusia sebagian besar tersusun atas cairan yang berperan vital dalam melancarkan peredaran darah serta menjaga kestabilan suhu tubuh. Ketika tubuh kekurangan cairan ringan saja, fungsi kognitif otak dapat mengalami penurunan.",
+      "Sebuah kajian kesehatan remaja menyebutkan bahwa pelajar yang minum air putih cukup sebelum dan selama jam pelajaran memiliki tingkat kewaspadaan lebih baik dibandingkan mereka yang jarang minum.",
+      "<em>Bagi para siswa-siswa yang sering merasa mengantuk di kelas sebaiknya agar supaya membiasakan membawa botol air minum sendiri dari rumah.</em>",
+      "Mengonsumsi air putih secara bertahap setiap satu hingga dua jam jauh lebih efektif daripada minum dalam jumlah sangat banyak sekaligus ketika sudah merasa sangat haus.",
+      "Kebiasaan sederhana mencukupi kebutuhan cairan harian membantu siswa tetap bugar, fokus menyimak penjelasan guru, dan terhindar dari sakit kepala ringan."
+    ],
+    question: "Perbaikan kalimat bercetak miring pada paragraf ketiga agar menjadi <strong>kalimat efektif</strong> adalah ....",
+    options: [
+      "Para siswa yang sering merasa mengantuk di kelas sebaiknya membiasakan membawa botol air minum sendiri dari rumah.",
+      "Bagi siswa-siswa yang sering merasa mengantuk di kelas sebaiknya agar membiasakan membawa botol air minum sendiri dari rumah.",
+      "Para siswa-siswa yang sering merasa mengantuk di kelas supaya membiasakan membawa botol air minum sendiri dari rumah.",
+      "Bagi para siswa yang sering merasa mengantuk di kelas agar supaya membiasakan membawa botol air minum sendiri dari rumah."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Kalimat pada paragraf ketiga tidak efektif karena: (1) terdapat pemborosan kata jamak ganda (<em>para siswa-siswa</em> → cukup <em>para siswa</em> atau <em>siswa-siswa</em>), (2) penggunaan kata depan <em>bagi</em> di awal kalimat mengaburkan subjek, dan (3) penumpukan konjungsi (<em>sebaiknya agar supaya</em> → cukup <em>sebaiknya</em>)."
+  },
+  {
+    num: 42,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PGK",
+    indicator: "Menentukan konjungsi yang tepat dalam kalimat artikel ilmiah populer.",
+    passageTitle: "Mengenal Jejak Karbon Digital dari Aktivitas Internet Harian",
+    paragraphs: [
+      "Banyak orang mengira bahwa aktivitas berselancar di dunia maya, menonton video daring, dan menyimpan berkas di komputasi awan sepenuhnya bebas dari dampak lingkungan. Padahal, setiap klik dan aliran data memerlukan pasokan listrik besar pada pusat data (<em>data center</em>) yang beroperasi tanpa henti.",
+      "Pusat data raksasa di berbagai belahan dunia membutuhkan energi listrik tidak hanya untuk menjalankan ribuan peladen, [...] juga untuk mengoperasikan sistem pendingin agar perangkat tidak mengalami panas berlebih.",
+      "Semakin tinggi resolusi video yang kita putar secara daring, semakin besar pula data yang ditransfer melalui jaringan internet [...] konsumsi energi listrik yang dibutuhkan pun ikut meningkat.",
+      "Meskipun jejak karbon dari satu kali pengiriman surel tampak sangat kecil, akumulasi aktivitas miliaran pengguna internet setiap hari menyumbang emisi karbon yang setara dengan industri penerbangan global.",
+      "Oleh karena itu, langkah bijak seperti mengunduh materi belajar yang sering diputar ulang, menghapus berkas awan yang tidak terpakai, dan menurunkan resolusi video saat hanya mendengarkan audio dapat membantu mengurangi jejak karbon digital kita."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> konjungsi yang paling tepat untuk melengkapi bagian rumpang pada <strong>paragraf kedua</strong> dan <strong>paragraf ketiga</strong> secara berurutan! (Pilih 2 jawaban benar — satu untuk paragraf 2 dan satu untuk paragraf 3)",
+    options: [
+      "tetapi (untuk melengkapi pasangan korelatif 'tidak hanya ..., tetapi juga ...' pada paragraf kedua)",
+      "sehingga (untuk menyatakan hubungan akibat pada paragraf ketiga)",
+      "melainkan (untuk melengkapi kalimat pada paragraf kedua)",
+      "padahal (untuk menyatakan hubungan pertentangan pada paragraf ketiga)"
+    ],
+    answers: [0, 1],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1 dan 2</strong><br>• <strong>Paragraf kedua (Opsi 1 - tetapi):</strong> Pasangan korelatif baku untuk frasa <em>tidak hanya</em> adalah <em>tetapi juga</em> (<em>tidak hanya ..., tetapi juga ...</em>).<br>• <strong>Paragraf ketiga (Opsi 2 - sehingga):</strong> Menyatakan hubungan sebab-akibat langsung antara besarnya transfer data dengan meningkatnya konsumsi energi listrik."
+  },
+  {
+    num: 43,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan simpulan isi teks artikel ilmiah populer.",
+    passageTitle: "Manfaat Olahraga Jalan Kaki 30 Menit Setiap Hari bagi Remaja",
+    paragraphs: [
+      "Di tengah padatnya jadwal belajar dan tugas sekolah, banyak remaja merasa tidak memiliki cukup waktu untuk berolahraga secara rutin. Padahal, aktivitas fisik tidak selalu harus dilakukan di pusat kebugaran mahal atau lapangan olahraga khusus.",
+      "Berjalan kaki dengan langkah cepat selama tiga puluh menit setiap hari merupakan bentuk olahraga aerobik ringan yang mudah dilakukan siapa saja. Aktivitas ini melatih kerja otot jantung memompa darah secara lebih efisien ke seluruh tubuh.",
+      "Selain menyehatkan sistem peredaran darah, berjalan kaki di ruang terbuka pada pagi atau sore hari merangsang otak melepaskan hormon endorfin. Hormon alami ini berperan meredakan ketegangan pikiran akibat beban tugas sekolah dan memperbaiki suasana hati.",
+      "Penelitian kesehatan juga menunjukkan bahwa remaja yang rutin berjalan kaki setiap hari memiliki kualitas metabolisme tubuh yang lebih seimbang serta risiko obesitas yang jauh lebih rendah.",
+      "Dengan membiasakan berjalan kaki menuju sekolah bagi yang jarak rumahnya dekat atau berjalan santai di sekitar lingkungan rumah setiap sore, pelajar dapat memperoleh tubuh yang bugar sekaligus pikiran yang jernih."
+    ],
+    question: "Simpulan yang paling tepat berdasarkan isi teks artikel ilmiah populer tersebut adalah ....",
+    options: [
+      "olahraga jalan kaki selama tiga puluh menit setiap hari merupakan solusi praktis dan murah bagi remaja untuk menjaga kesehatan jantung, metabolisme tubuh, serta ketenangan pikiran",
+      "olahraga di pusat kebugaran modern tidak lagi bermanfaat bagi pelajar karena hormon endorfin hanya muncul saat berjalan kaki di pagi hari",
+      "remaja yang memiliki jadwal belajar padat sebaiknya menghindari seluruh aktivitas fisik agar energi tubuh tersimpan untuk mengerjakan tugas",
+      "obesitas pada usia remaja hanya dapat dicegah apabila pelajar berjalan kaki sejauh sepuluh kilometer setiap hari tanpa henti"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Simpulan merangkum inti keseluruhan teks: kemudahan melakukan jalan kaki 30 menit/hari dan manfaat menyeluruhnya bagi jantung, metabolisme, dan kesehatan mental remaja."
+  },
+  {
+    num: 44,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PGK",
+    indicator: "Menentukan konjungsi yang tepat dalam artikel ilmiah populer.",
+    passageTitle: "Mengapa Langit Terlihat Biru pada Siang Hari dan Jingga saat Senja?",
+    paragraphs: [
+      "Cahaya matahari yang tampak putih sebenarnya tersusun atas spektrum berbagai warna pelangi dengan panjang gelombang yang berbeda-beda. Warna ungu dan biru memiliki gelombang pendek, sedangkan warna merah dan jingga memiliki gelombang lebih panjang.",
+      "Ketika cahaya matahari memasuki atmosfer bumi pada siang hari, gelombang cahaya biru yang pendek paling banyak dihamburkan ke segala arah oleh molekul gas di udara. [...], mata kita melihat hamparan langit tampak berwarna biru cerah.",
+      "Situasi berbeda terjadi menjelang matahari terbenam pada sore hari karena posisi matahari berada rendah di ufuk barat. Cahaya matahari harus menempuh lapisan atmosfer yang jauh lebih tebal sebelum sampai ke mata pengamat.",
+      "[...], sebagian besar cahaya biru telah habis dihamburkan di sepanjang perjalanan, menyisakan cahaya merah dan jingga bergelombang panjang yang mewarnai langit senja menjadi jingga kemerahan.",
+      "Fenomena fisika optik yang dikenal sebagai hamburan Rayleigh ini membuktikan bahwa keindahan warna langit sehari-hari merupakan hasil interaksi alami antara cahaya matahari dan atmosfer bumi."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> konjungsi antarkalimat yang tepat untuk melengkapi bagian rumpang pada <strong>paragraf kedua</strong> dan <strong>paragraf keempat</strong>! (Pilih 2 jawaban benar)",
+    options: [
+      "Akibatnya, (untuk melengkapi awal kalimat kedua pada paragraf kedua yang menyatakan hasil dari penghamburan cahaya biru)",
+      "Oleh karena itu, (untuk melengkapi awal kalimat pada paragraf keempat yang menyatakan simpulan/akibat dari tebalnya lapisan atmosfer)",
+      "Sebaliknya, (untuk melengkapi awal kalimat pada paragraf kedua)",
+      "Meskipun demikian, (untuk melengkapi awal kalimat pada paragraf keempat)"
+    ],
+    answers: [0, 1],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1 dan 2</strong><br>• <strong>Paragraf kedua (Opsi 1 - Akibatnya,):</strong> Menghubungkan penyebab (gelombang biru paling banyak dihamburkan) dengan akibatnya (langit terlihat biru).<br>• <strong>Paragraf keempat (Opsi 2 - Oleh karena itu,):</strong> Menghubungkan proses tempuh atmosfer tebal dengan akibatnya (tersisa cahaya merah dan jingga)."
+  },
+  {
+    num: 45,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan jenis paragraf (deskripsi atau eksposisi / deduktif-induktif sesuai materi).",
+    passageTitle: "Mikroplastik di Sekitar Kita: Ancaman Tak Kasatmata bagi Ekosistem",
+    paragraphs: [
+      "Mikroplastik merupakan potongan atau serpihan plastik berukuran sangat kecil, yakni kurang dari lima milimeter, yang sulit dilihat secara langsung oleh mata telanjang. Partikel ini berasal dari pelapukan sampah plastik besar akibat paparan sinar matahari dan gesekan arus air maupun dari serat pakaian sintetis saat dicuci.",
+      "Karena ukurannya yang sangat renik, mikroplastik mudah terbawa aliran sungai hingga ke laut dan tertelan oleh plankton serta ikan-ikan kecil. Ketika ikan tersebut dikonsumsi oleh manusia, partikel mikroplastik ikut berpindah ke dalam rantai makanan.",
+      "Para peneliti lingkungan menemukan bahwa mikroplastik dapat mengikat zat polutan berbahaya di perairan sehingga berpotensi mengganggu kesehatan organisme hidup.",
+      "Upaya pengurangan penggunaan plastik sekali pakai, penggunaan kantong belanja kain, serta penyaringan limbah cucian rumah tangga menjadi langkah nyata untuk menekan pencemaran mikroplastik sejak dini.",
+      "Dengan memahami bahaya partikel renik ini, masyarakat diharapkan lebih bijak dalam memilih kemasan produk sehari-hari."
+    ],
+    question: "Berdasarkan cara penyajian informasi ilmiah yang bertujuan menjelaskan pengertian, asal-usul, dan dampak suatu fenomena secara objektif, teks di atas termasuk jenis paragraf/karangan ....",
+    options: [
+      "eksposisi (paparan ilmiah populer), karena memaparkan informasi dan pengetahuan mengenai mikroplastik secara jelas dan objektif kepada pembaca",
+      "narasi fiksi, karena menceritakan kisah petualangan tokoh imajiner yang tersesat di lautan sampah plastik",
+      "puisi bebas, karena mengutamakan rima akhir dan majas untuk mengungkapkan perasaan sedih penulis",
+      "prosedur resep, karena memuat langkah-langkah pembuatan serat pakaian sintetis di laboratorium kimia"
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Artikel ilmiah populer pada umumnya dikembangkan dengan pola <strong>eksposisi (paparan)</strong> karena bertujuan memaparkan pengetahuan, fakta ilmiah, proses terjadinya sesuatu, dan dampaknya secara lugas dan mudah dipahami masyarakat umum."
+  },
+  {
+    num: 46,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PG",
+    indicator: "Menentukan ringkasan teks artikel ilmiah populer.",
+    passageTitle: "Mengapa Membaca Buku Cetak Membantu Pemahaman Lebih Mendalam?",
+    paragraphs: [
+      "Di era serba digital, membaca artikel melalui layar ponsel atau komputer memang terasa sangat praktis dan cepat. Namun, sejumlah penelitian psikologi kognitif menunjukkan bahwa membaca buku cetak memberikan pengalaman pemahaman yang lebih mendalam dibandingkan membaca teks panjang di layar digital.",
+      "Saat membaca buku cetak, otak manusia memanfaatkan petunjuk spasial fisik, seperti ketebalan halaman yang sudah dibaca di sisi kiri dan sisa halaman di sisi kanan. Petunjuk visual dan sentuhan kertas ini membantu otak menyusun peta ingatan mengenai letak informasi penting di dalam buku.",
+      "Sebaliknya, aktivitas menggulir layar (<em>scrolling</em>) pada perangkat digital sering membuat pembaca terbiasa memindai tulisan secara terburu-buru. Ditambah lagi, munculnya notifikasi pesan singkat dapat memecah konsentrasi sehingga alur pemahaman bacaan terputus.",
+      "Meskipun demikian, kedua media baca tersebut tetap memiliki peran yang saling melengkapi dalam kegiatan belajar modern. Media digital unggul untuk pencarian informasi cepat, sedangkan buku cetak sangat ideal untuk mempelajari materi konseptual yang membutuhkan konsentrasi tinggi.",
+      "Oleh sebab itu, pelajar disarankan memadukan keduanya secara seimbang agar keterampilan literasi tetap tajam di tengah arus informasi digital."
+    ],
+    question: "Ringkasan yang paling tepat untuk teks artikel ilmiah populer tersebut adalah ....",
+    options: [
+      "Membaca buku cetak menghasilkan pemahaman lebih mendalam daripada layar digital karena adanya petunjuk spasial fisik tanpa gangguan notifikasi, namun keduanya perlu dipadukan secara seimbang sesuai kebutuhan belajar.",
+      "Membaca melalui layar ponsel harus dilarang di sekolah karena aktivitas menggulir layar merusak kemampuan otak menyusun peta ingatan secara permanen.",
+      "Buku cetak jauh lebih mahal dibandingkan buku elektronik sehingga pelajar cukup mencari informasi singkat melalui media sosial setiap hari.",
+      "Penelitian psikologi kognitif membuktikan bahwa pelajar masa kini tidak lagi menyukai buku cetak karena ketebalan halamannya menyulitkan pembaca."
+    ],
+    answer: 0,
+    explanation: "<strong>Kunci Jawaban: A</strong><br>Ringkasan pada opsi A mencakup perbandingan buku cetak dan layar digital (paragraf 1–3) serta simpulan pemaduan keduanya secara seimbang (paragraf 4–5) secara akurat."
+  },
+  {
+    num: 47,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "PGK",
+    indicator: "Menentukan pernyataan yang sesuai dengan artikel ilmiah populer.",
+    passageTitle: "Mengenal Burung Hantu Serak Jawa (Tyto alba) Sahabat Petani Sleman",
+    paragraphs: [
+      "Di sejumlah area persawahan Kabupaten Sleman, berdiri rumah-rumah kayu bertiang tinggi di tengah pematang sawah yang disebut pagupon. Bangunan sederhana tersebut bukan sekadar hiasan sawah, melainkan rumah singgah bagi burung hantu jenis serak jawa (<em>Tyto alba</em>).",
+      "Burung hantu serak jawa dikenal sebagai pemangsa alami hama tikus sawah yang sangat tangguh dan efisien. Dalam satu malam, seekor burung hantu dewasa mampu memangsa dua hingga lima ekor tikus yang merusak tanaman padi petani.",
+      "Keunggulan berburu burung hantu terletak pada struktur bulu sayapnya yang lembut sehingga mampu terbang nyaris tanpa suara saat menyergap mangsa di kegelapan malam. Selain itu, pendengarannya yang sangat tajam mampu mendeteksi gerakan tikus di balik rimbunnya batang padi.",
+      "Pemanfaatan burung hantu sebagai pengendali hama hayati jauh lebih ramah lingkungan dibandingkan penggunaan racun tikus kimia maupun jebakan listrik beraliran tinggi yang membahayakan keselamatan petani dan satwa lain.",
+      "Keberhasilan program pelestarian <em>Tyto alba</em> di berbagai kelompok tani membuktikan bahwa menjaga keseimbangan rantai makanan alami dapat meningkatkan hasil panen sekaligus melestarikan keanekaragaman hayati."
+    ],
+    question: "Pilih <strong>lebih dari satu</strong> pernyataan yang sesuai dengan isi teks artikel ilmiah populer tersebut! (Pilih 3 jawaban benar)",
+    options: [
+      "Pagupon yang didirikan petani di tengah sawah berfungsi sebagai rumah singgah bagi burung hantu serak jawa.",
+      "Bulu sayap serak jawa memiliki struktur lembut sehingga burung ini dapat terbang hampir tanpa suara saat berburu.",
+      "Pengendalian hama tikus menggunakan burung hantu lebih aman bagi lingkungan dibandingkan penggunaan racun kimia.",
+      "Burung hantu serak jawa hanya aktif berburu tikus pada siang hari ketika matahari bersinar terik di atas sawah."
+    ],
+    answers: [0, 1, 2],
+    explanation: "<strong>Kunci Jawaban: Pernyataan 1, 2, dan 3</strong><br>• <strong>Opsi 1 (Benar):</strong> Dijelaskan pada paragraf 1.<br>• <strong>Opsi 2 (Benar):</strong> Dijelaskan pada paragraf 3.<br>• <strong>Opsi 3 (Benar):</strong> Dijelaskan pada paragraf 4.<br>• <strong>Opsi 4 (Salah):</strong> Paragraf 2 dan 3 menjelaskan serak jawa berburu pada <em>kegelapan malam</em>."
+  },
+  {
+    num: 48,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "BS",
+    indicator: "Menentukan pernyataan yang sesuai (Benar-Salah) berdasarkan artikel ilmiah populer.",
+    passageTitle: "Manfaat Fermentasi Tempe bagi Kesehatan Pencernaan Remaja",
+    paragraphs: [
+      "Tempe merupakan pangan tradisional asli Indonesia berbahan dasar kedelai yang diolah melalui proses fermentasi menggunakan kapang <em>Rhizopus oligosporus</em>. Pangan yang sangat akrab di meja makan masyarakat Yogyakarta dan Jawa Tengah ini menyimpan keunggulan gizi luar biasa.",
+      "Selama proses fermentasi berlangsung, enzim yang dihasilkan kapang memecah protein kompleks pada biji kedelai menjadi asam amino yang jauh lebih mudah dicerna oleh sistem pencernaan manusia. Oleh karena itu, tempe sangat ramah bagi lambung dibandingkan kedelai rebus biasa.",
+      "Selain kaya protein nabati, proses fermentasi juga meningkatkan ketersediaan vitamin B12 serta senyawa antioksidan isoflavon yang berperan menjaga daya tahan tubuh remaja selama masa pertumbuhan.",
+      "Kandungan serat pangan dan probiotik alami pada tempe turut membantu menjaga keseimbangan bakteri baik di dalam usus sehingga memperlancar sistem metabolisme tubuh.",
+      "Dengan harga yang terjangkau serta cara pengolahan yang beragam seperti dikukus, dibacem, atau ditumis dengan sedikit minyak, tempe layak menjadi sumber protein harian unggulan bagi pelajar."
+    ],
+    question: "Berdasarkan artikel ilmiah populer di atas, tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    statements: [
+      { text: "Proses fermentasi tempe memanfaatkan bantuan kapang Rhizopus oligosporus untuk mengurai protein kedelai.", answer: "Benar" },
+      { text: "Kedelai rebus biasa jauh lebih mudah dicerna oleh lambung manusia dibandingkan tempe hasil fermentasi.", answer: "Salah" },
+      { text: "Tempe mengandung antioksidan isoflavon serta serat pangan yang bermanfaat bagi daya tahan tubuh dan kesehatan usus.", answer: "Benar" },
+      { text: "Tempe merupakan bahan pangan impor mahal yang hanya dapat dikonsumsi oleh kalangan tertentu.", answer: "Salah" }
+    ],
+    explanation: "<strong>Kunci Jawaban: Benar – Salah – Benar – Salah</strong><br>• <strong>Pernyataan 1 (Benar):</strong> Tercantum pada paragraf 1 dan 2.<br>• <strong>Pernyataan 2 (Salah):</strong> Paragraf 2 menyatakan tempe justru jauh lebih mudah dicerna dibandingkan kedelai rebus biasa.<br>• <strong>Pernyataan 3 (Benar):</strong> Tercantum pada paragraf 3 dan 4.<br>• <strong>Pernyataan 4 (Salah):</strong> Paragraf 1 dan 5 menjelaskan tempe merupakan pangan asli Indonesia dengan harga terjangkau."
+  },
+  {
+    num: 49,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "BS",
+    indicator: "Menentukan pernyataan yang sesuai (Benar-Salah) berdasarkan artikel ilmiah populer (fakta dan opini).",
+    passageTitle: "Fenomena Embun Upas di Dataran Tinggi dan Lereng Gunung",
+    paragraphs: [
+      "Pada puncak musim kemarau antara bulan Juli hingga Agustus, suhu udara malam hari di kawasan dataran tinggi pegunungan di Pulau Jawa dapat turun drastis hingga mendekati titik beku nol derajat celsius. Kondisi cuaca ekstrem ini sering memunculkan fenomena embun beku yang oleh masyarakat lokal disebut embun upas.",
+      "Secara ilmiah, embun upas terbentuk ketika uap air di permukaan daun dan rerumputan langsung membeku menjadi kristal-kristal es tipis akibat pelepasan panas bumi yang sangat cepat pada malam hari yang cerah tanpa awan.",
+      "Meskipun tampak indah menyerupai hamparan salju tipis pada pagi hari, embun upas sebenarnya berdampak merugikan bagi tanaman pertanian karena membekukan jaringan sel daun hingga layu dan menghitam.",
+      "Menurut pandangan wisatawan yang berkunjung pada pagi hari, pemandangan padang rumput berselimut embun upas merupakan suguhan alam paling memukau yang sayang jika dilewatkan.",
+      "Bagi para petani setempat, pemahaman terhadap prakiraan cuaca musim kemarau sangat diperlukan agar mereka dapat mengatur waktu tanam dan melindungi bibit tanaman dari kerusakan akibat suhu dingin ekstrem."
+    ],
+    question: "Berdasarkan teks artikel ilmiah populer di atas, tentukan apakah pernyataan mengenai isi serta klasifikasi <strong>fakta dan opini</strong> berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    statements: [
+      { text: "Kalimat 'Suhu udara malam hari di kawasan dataran tinggi dapat turun hingga mendekati nol derajat celsius' merupakan kalimat fakta.", answer: "Benar" },
+      { text: "Kalimat 'Pemandangan padang rumput berselimut embun upas merupakan suguhan alam paling memukau' merupakan kalimat opini.", answer: "Benar" },
+      { text: "Embun upas memberikan manfaat besar karena menyuburkan jaringan sel daun tanaman kentang dan sayuran petani.", answer: "Salah" },
+      { text: "Fenomena embun upas umumnya muncul pada puncak musim kemarau ketika langit malam cerah tanpa tutupan awan.", answer: "Benar" }
+    ],
+    explanation: "<strong>Kunci Jawaban: Benar – Benar – Salah – Benar</strong><br>• <strong>Pernyataan 1 (Benar):</strong> Memuat data pengukuran suhu yang objektif dan dapat dibuktikan.<br>• <strong>Pernyataan 2 (Benar):</strong> Memuat penilaian subjektif wisatawan (<em>paling memukau, sayang jika dilewatkan</em>).<br>• <strong>Pernyataan 3 (Salah):</strong> Paragraf 3 menjelaskan embun upas justru merugikan tanaman karena membekukan sel daun hingga layu dan menghitam.<br>• <strong>Pernyataan 4 (Benar):</strong> Dijelaskan pada paragraf 1 dan 2."
+  },
+  {
+    num: 50,
+    bab: "Bab 3: Artikel Ilmiah Populer",
+    type: "BS",
+    indicator: "Menentukan pernyataan yang sesuai (Benar-Salah) berdasarkan artikel ilmiah populer (kalimat perbandingan, analogi, sinonim, antonim).",
+    passageTitle: "Cara Kerja Sistem Kekebalan Tubuh Melawan Virus Penyakit",
+    paragraphs: [
+      "Setiap hari tubuh manusia berhadapan dengan jutaan mikroorganisme tak kasatmata seperti bakteri dan virus yang beterbangan di udara maupun menempel pada benda sekitar. Untungnya, tubuh kita memiliki sistem kekebalan (imunitas) yang bekerja tanpa henti melindungi kesehatan.",
+      "Sistem kekebalan tubuh bekerja ibarat pasukan penjaga benteng kerajaan yang terlatih mengenali setiap penyusup asing. Ketika virus masuk ke dalam tubuh, sel darah putih segera bergerak mengepung dan melumpuhkan bibit penyakit tersebut sebelum berkembang biak lebih luas.",
+      "Respons kekebalan tubuh seseorang saat beristirahat cukup dan mengonsumsi gizi seimbang jauh lebih sigap dibandingkan tubuh yang mengalami kelelahan dan kekurangan nutrisi.",
+      "Setelah berhasil mengalahkan suatu jenis virus, sel memori imun akan menyimpan catatan identitas virus tersebut sehingga pertahanan tubuh menjadi lebih kuat daripada sebelumnya.",
+      "Oleh karena itu, menjaga pola hidup sehat serta melengkapi imunisasi merupakan langkah bijak untuk memperkuat benteng pertahanan alami tubuh kita."
+    ],
+    question: "Berdasarkan analisis isi dan kebahasaan artikel ilmiah populer di atas (analogi, perbandingan, sinonim, antonim), tentukan apakah setiap pernyataan berikut <strong>Benar</strong> atau <strong>Salah</strong>!",
+    statements: [
+      { text: "Kalimat 'Sistem kekebalan tubuh bekerja ibarat pasukan penjaga benteng kerajaan' menggunakan majas/gaya bahasa analogi.", answer: "Benar" },
+      { text: "Kalimat pada paragraf ketiga yang membandingkan respons tubuh bugar dengan tubuh lelah termasuk kalimat perbandingan.", answer: "Benar" },
+      { text: "Kata 'sigap' pada paragraf ketiga memiliki sinonim 'tangkas' atau 'cepat', sedangkan antonimnya adalah 'lamban'.", answer: "Benar" },
+      { text: "Sel memori imun akan menghapus seluruh catatan identitas virus setelah tubuh sembuh sehingga tubuh tidak memiliki kekebalan lagi.", answer: "Salah" }
+    ],
+    explanation: "<strong>Kunci Jawaban: Benar – Benar – Benar – Salah</strong><br>• <strong>Pernyataan 1 (Benar):</strong> Penggunaan kata <em>ibarat</em> untuk menyamakan sistem imun dengan pasukan penjaga benteng kerajaan merupakan ciri <strong>analogi</strong> dalam artikel ilmiah populer.<br>• <strong>Pernyataan 2 (Benar):</strong> Penggunaan frasa <em>jauh lebih sigap dibandingkan</em> merupakan ciri <strong>kalimat perbandingan</strong>.<br>• <strong>Pernyataan 3 (Benar):</strong> Sinonim kata <em>sigap</em> adalah tangkas/cepat, dan antonimnya adalah lamban/lelet.<br>• <strong>Pernyataan 4 (Salah):</strong> Paragraf 4 menyatakan sel memori imun justru <em>menyimpan</em> catatan identitas virus sehingga pertahanan tubuh lebih kuat."
+  }
+];
+
+// Penyimpanan state jawaban pengguna & status koreksi per soal
+const userAnswers = {};
+const singleGraded = {};
+let isAllGraded = false;
+
+/**
+ * Inisialisasi Aplikasi saat halaman dimuat
+ */
+document.addEventListener("DOMContentLoaded", () => {
+  renderAllQuestions();
+  renderNavGrid();
+  updateProgressBadge();
+});
+
+/**
+ * Merender seluruh 50 soal secara vertikal ke dalam kontainer utama
+ */
+function renderAllQuestions() {
+  const container = document.getElementById("questions-container");
+  container.innerHTML = "";
+
+  QUESTIONS_DATA.forEach((q) => {
+    const card = document.createElement("article");
+    card.id = `soal-${q.num}`;
+    card.className = "question-card bg-white border-2 border-slate-300 rounded-2xl p-5 sm:p-7 shadow-sm scroll-mt-24";
+
+    // Badge jenis soal
+    let typeBadge = "";
+    if (q.type === "PG") {
+      typeBadge = `<span class="bg-blue-100 text-blue-900 font-bold text-xs px-3 py-1 rounded-full">Pilihan Ganda (PG)</span>`;
+    } else if (q.type === "PGK") {
+      typeBadge = `<span class="bg-purple-100 text-purple-900 font-bold text-xs px-3 py-1 rounded-full">Pilihan Ganda Kompleks (PGK)</span>`;
+    } else {
+      typeBadge = `<span class="bg-amber-100 text-amber-900 font-bold text-xs px-3 py-1 rounded-full">Benar – Salah (B-S)</span>`;
+    }
+
+    // Paragraf wacana 5-8 paragraf
+    const paragraphsHTML = q.paragraphs
+      .map((p) => {
+        if (p.trim().startsWith("<div")) {
+          return p;
+        }
+        return `<p>${p}</p>`;
+      })
+      .join("");
+
+    // Render opsi sesuai tipe soal
+    let interactiveHTML = "";
+    const letters = ["A", "B", "C", "D"];
+
+    if (q.type === "PG") {
+      interactiveHTML = `<div class="space-y-2.5" id="options-wrap-${q.num}">` +
+        q.options.map((opt, idx) => `
+          <label class="option-card" id="opt-card-${q.num}-${idx}" onclick="selectPG(${q.num}, ${idx})">
+            <input type="radio" name="q_${q.num}" value="${idx}" aria-label="Pilihan ${letters[idx]}" />
+            <div class="flex-1">
+              <span class="font-extrabold text-blue-900 mr-2">${letters[idx]}.</span>
+              <span>${opt}</span>
+            </div>
+          </label>
+        `).join("") +
+      `</div>`;
+    } else if (q.type === "PGK") {
+      interactiveHTML = `
+        <div class="mb-3 text-sm font-semibold text-purple-900 bg-purple-50 border border-purple-200 px-3.5 py-2 rounded-lg">
+          Petunjuk PGK: Centang lebih dari satu kotak jawaban yang benar!
+        </div>
+        <div class="space-y-2.5" id="options-wrap-${q.num}">` +
+        q.options.map((opt, idx) => `
+          <label class="option-card" id="opt-card-${q.num}-${idx}" onchange="togglePGK(${q.num}, ${idx})">
+            <input type="checkbox" name="q_${q.num}" value="${idx}" aria-label="Pernyataan ${idx + 1}" />
+            <div class="flex-1">
+              <span class="font-bold text-slate-800 mr-1.5">Pernyataan ${idx + 1}:</span>
+              <span>${opt}</span>
+            </div>
+          </label>
+        `).join("") +
+      `</div>`;
+    } else if (q.type === "BS") {
+      interactiveHTML = `
+        <div class="overflow-x-auto">
+          <table class="bs-table" id="bs-table-${q.num}">
+            <thead>
+              <tr>
+                <th>Pernyataan Berdasarkan Teks</th>
+                <th class="center-col">Benar</th>
+                <th class="center-col">Salah</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${q.statements.map((st, sIdx) => `
+                <tr id="bs-row-${q.num}-${sIdx}">
+                  <td class="text-slate-900 font-medium">${sIdx + 1}. ${st.text}</td>
+                  <td class="center-col">
+                    <label class="bs-radio-label">
+                      <input type="radio" name="q_${q.num}_s_${sIdx}" value="Benar" onchange="selectBS(${q.num}, ${sIdx}, 'Benar')" />
+                      <span>Benar</span>
+                    </label>
+                  </td>
+                  <td class="center-col">
+                    <label class="bs-radio-label">
+                      <input type="radio" name="q_${q.num}_s_${sIdx}" value="Salah" onchange="selectBS(${q.num}, ${sIdx}, 'Salah')" />
+                      <span>Salah</span>
+                    </label>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    card.innerHTML = `
+      <!-- Header Soal -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-slate-900 text-white font-extrabold text-base px-3.5 py-1 rounded-xl">
+            Soal No. ${q.num}
+          </span>
+          ${typeBadge}
+        </div>
+        <span class="text-xs font-semibold text-slate-500">${q.bab}</span>
+      </div>
+
+      <!-- Stimulus Wacana 5-8 Paragraf -->
+      <div class="stimulus-box">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-blue-900 mb-2">
+          Bacalah teks berikut dengan saksama! — "${q.passageTitle}"
+        </div>
+        ${paragraphsHTML}
+      </div>
+
+      <!-- Pertanyaan -->
+      <div class="font-bold text-slate-950 text-lg mb-4">
+        ${q.num}. ${q.question}
+      </div>
+
+      <!-- Pilihan Jawaban -->
+      ${interactiveHTML}
+
+      <!-- Tombol Cek Jawaban per Soal -->
+      <div class="mt-5 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
+        <button type="button" onclick="checkSingleQuestion(${q.num})" class="bg-blue-800 hover:bg-blue-700 text-white font-bold px-4 py-2.5 rounded-xl text-sm shadow-sm transition">
+          Cek Jawaban Soal Ini
+        </button>
+        <span id="status-tag-${q.num}" class="text-sm font-bold"></span>
+      </div>
+
+      <!-- Kotak Pembahasan Mendalam -->
+      <div id="feedback-${q.num}" class="hidden mt-4 p-4 rounded-xl border-2 text-base">
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-1 text-slate-600">
+          Indikator Kisi-Kisi: ${q.indicator}
+        </div>
+        <div id="feedback-body-${q.num}" class="leading-relaxed"></div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+/**
+ * Merender grid navigasi 1-50
+ */
+function renderNavGrid() {
+  const navGrid = document.getElementById("nav-grid");
+  navGrid.innerHTML = QUESTIONS_DATA.map(
+    (q) => `<button type="button" id="nav-pill-${q.num}" onclick="jumpToQuestion(${q.num})" class="nav-pill">${q.num}</button>`
+  ).join("");
+}
+
+function toggleNavDrawer() {
+  const drawer = document.getElementById("nav-drawer");
+  drawer.classList.toggle("hidden");
+}
+
+function jumpToQuestion(num) {
+  const el = document.getElementById(`soal-${num}`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+/**
+ * Handler Input Jawaban PG, PGK, BS
+ */
+function selectPG(num, idx) {
+  userAnswers[num] = idx;
+  const q = QUESTIONS_DATA[num - 1];
+  q.options.forEach((_, i) => {
+    const card = document.getElementById(`opt-card-${num}-${i}`);
+    const radio = card.querySelector("input");
+    if (i === idx) {
+      card.classList.add("selected");
+      radio.checked = true;
+    } else {
+      card.classList.remove("selected");
+      radio.checked = false;
+    }
+  });
+  updateProgressBadge();
+  updateNavPillState(num);
+}
+
+function togglePGK(num, idx) {
+  const card = document.getElementById(`opt-card-${num}-${idx}`);
+  const checkbox = card.querySelector("input");
+  if (!Array.isArray(userAnswers[num])) {
+    userAnswers[num] = [];
+  }
+  if (checkbox.checked) {
+    card.classList.add("selected");
+    if (!userAnswers[num].includes(idx)) {
+      userAnswers[num].push(idx);
+    }
+  } else {
+    card.classList.remove("selected");
+    userAnswers[num] = userAnswers[num].filter((v) => v !== idx);
+  }
+  userAnswers[num].sort((a, b) => a - b);
+  updateProgressBadge();
+  updateNavPillState(num);
+}
+
+function selectBS(num, sIdx, val) {
+  if (!userAnswers[num] || typeof userAnswers[num] !== "object") {
+    userAnswers[num] = {};
+  }
+  userAnswers[num][sIdx] = val;
+  updateProgressBadge();
+  updateNavPillState(num);
+}
+
+/**
+ * Mengecek apakah sebuah soal sudah terisi
+ */
+function isQuestionAnswered(q) {
+  const ans = userAnswers[q.num];
+  if (q.type === "PG") {
+    return typeof ans === "number";
+  } else if (q.type === "PGK") {
+    return Array.isArray(ans) && ans.length > 0;
+  } else if (q.type === "BS") {
+    return ans && Object.keys(ans).length === q.statements.length;
+  }
+  return false;
+}
+
+/**
+ * Evaluasi kebenaran 1 butir soal (mengembalikan skor 0 hingga 1 untuk skor total, serta boolean tepat sempurna)
+ */
+function evaluateQuestion(q) {
+  const ans = userAnswers[q.num];
+  if (q.type === "PG") {
+    const isCorrect = ans === q.answer;
+    return { isPerfect: isCorrect, points: isCorrect ? 1 : 0 };
+  } else if (q.type === "PGK") {
+    if (!Array.isArray(ans) || ans.length === 0) {
+      return { isPerfect: false, points: 0 };
+    }
+    const target = [...q.answers].sort((a, b) => a - b);
+    const isPerfect =
+      ans.length === target.length && ans.every((val, i) => val === target[i]);
+    // Skor parsial proporsional jika sebagian benar tanpa salah pilih, atau skor penuh jika tepat semua
+    let correctCount = 0;
+    let wrongCount = 0;
+    ans.forEach((v) => {
+      if (target.includes(v)) correctCount++;
+      else wrongCount++;
+    });
+    const rawRatio = Math.max(0, (correctCount - wrongCount) / target.length);
+    return { isPerfect, points: isPerfect ? 1 : Number(rawRatio.toFixed(2)) };
+  } else if (q.type === "BS") {
+    if (!ans) return { isPerfect: false, points: 0 };
+    let correctRows = 0;
+    q.statements.forEach((st, idx) => {
+      if (ans[idx] === st.answer) correctRows++;
+    });
+    const isPerfect = correctRows === q.statements.length;
+    return { isPerfect, points: Number((correctRows / q.statements.length).toFixed(2)) };
+  }
+  return { isPerfect: false, points: 0 };
+}
+
+/**
+ * Memperbarui indikator jumlah soal terjawab dan warna peta nomor
+ */
+function updateProgressBadge() {
+  let answeredCount = 0;
+  QUESTIONS_DATA.forEach((q) => {
+    if (isQuestionAnswered(q)) answeredCount++;
+  });
+  document.getElementById("progress-badge").textContent = `Terjawab: ${answeredCount} / 50`;
+}
+
+function updateNavPillState(num) {
+  const pill = document.getElementById(`nav-pill-${num}`);
+  if (!pill) return;
+  const q = QUESTIONS_DATA[num - 1];
+  pill.classList.remove("answered", "graded-correct", "graded-wrong");
+
+  if (singleGraded[num] || isAllGraded) {
+    const res = evaluateQuestion(q);
+    pill.classList.add(res.isPerfect ? "graded-correct" : "graded-wrong");
+  } else if (isQuestionAnswered(q)) {
+    pill.classList.add("answered");
+  }
+}
+
+/**
+ * Koreksi dan tampilkan pembahasan untuk 1 nomor soal
+ */
+function checkSingleQuestion(num) {
+  const q = QUESTIONS_DATA[num - 1];
+  singleGraded[num] = true;
+  const res = evaluateQuestion(q);
+
+  const feedbackBox = document.getElementById(`feedback-${num}`);
+  const feedbackBody = document.getElementById(`feedback-body-${num}`);
+  const statusTag = document.getElementById(`status-tag-${num}`);
+
+  feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-500", "bg-rose-50", "border-rose-500");
+
+  if (res.isPerfect) {
+    feedbackBox.classList.add("bg-emerald-50", "border-emerald-500");
+    statusTag.innerHTML = `<span class="text-emerald-700">✓ Jawaban Anda Tepat!</span>`;
+  } else {
+    feedbackBox.classList.add("bg-rose-50", "border-rose-500");
+    statusTag.innerHTML = `<span class="text-rose-700">✗ Belum Tepat — Simak Pembahasan</span>`;
+  }
+
+  // Sorot visual opsi jawaban
+  if (q.type === "PG") {
+    q.options.forEach((_, idx) => {
+      const card = document.getElementById(`opt-card-${num}-${idx}`);
+      card.classList.remove("correct-highlight", "wrong-highlight");
+      if (idx === q.answer) {
+        card.classList.add("correct-highlight");
+      } else if (userAnswers[num] === idx && idx !== q.answer) {
+        card.classList.add("wrong-highlight");
+      }
+    });
+  } else if (q.type === "PGK") {
+    const userArr = Array.isArray(userAnswers[num]) ? userAnswers[num] : [];
+    q.options.forEach((_, idx) => {
+      const card = document.getElementById(`opt-card-${num}-${idx}`);
+      card.classList.remove("correct-highlight", "wrong-highlight");
+      if (q.answers.includes(idx)) {
+        card.classList.add("correct-highlight");
+      } else if (userArr.includes(idx)) {
+        card.classList.add("wrong-highlight");
+      }
+    });
+  } else if (q.type === "BS") {
+    const userObj = userAnswers[num] || {};
+    q.statements.forEach((st, idx) => {
+      const row = document.getElementById(`bs-row-${num}-${idx}`);
+      row.classList.remove("row-correct", "row-wrong");
+      if (userObj[idx] === st.answer) {
+        row.classList.add("row-correct");
+      } else {
+        row.classList.add("row-wrong");
+      }
+    });
+  }
+
+  feedbackBody.innerHTML = q.explanation;
+  updateNavPillState(num);
+}
+
+/**
+ * Koreksi seluruh 50 soal sekaligus, hitung skor skala 100, dan tampilkan rekapitulasi
+ */
+function gradeAllQuestions() {
+  isAllGraded = true;
+  let totalPoints = 0;
+  let perfectCount = 0;
+
+  const chapterStats = {
+    "Bab 1: Teks Laporan Hasil Observasi": { total: 0, perfect: 0, points: 0 },
+    "Bab 2: Iklan, Slogan, dan Poster": { total: 0, perfect: 0, points: 0 },
+    "Bab 3: Artikel Ilmiah Populer": { total: 0, perfect: 0, points: 0 }
+  };
+
+  const masteredIndicators = [];
+  const reviewIndicators = [];
+  const summaryGrid = document.getElementById("summary-grid");
+  summaryGrid.innerHTML = "";
+
+  QUESTIONS_DATA.forEach((q) => {
+    checkSingleQuestion(q.num);
+    const res = evaluateQuestion(q);
+    totalPoints += res.points;
+    if (res.isPerfect) {
+      perfectCount++;
+      masteredIndicators.push(`<strong>No. ${q.num}:</strong> ${q.indicator}`);
+    } else {
+      reviewIndicators.push(`<strong>No. ${q.num}:</strong> ${q.indicator}`);
+    }
+
+    if (chapterStats[q.bab]) {
+      chapterStats[q.bab].total++;
+      chapterStats[q.bab].points += res.points;
+      if (res.isPerfect) chapterStats[q.bab].perfect++;
+    }
+
+    const pillClass = res.isPerfect ? "graded-correct" : "graded-wrong";
+    summaryGrid.innerHTML += `<button type="button" onclick="jumpToQuestion(${q.num})" class="nav-pill ${pillClass}">${q.num}</button>`;
+  });
+
+  const finalScore = Math.round((totalPoints / QUESTIONS_DATA.length) * 100);
+  document.getElementById("final-score-value").textContent = finalScore;
+  document.getElementById("final-raw-count").textContent = `${perfectCount} dari 50 soal tepat sempurna`;
+
+  let predicate = "";
+  if (finalScore >= 90) {
+    predicate = "Predikat: Sangat Baik (A) — Penguasaan materi Bab 1–3 sangat matang dan siap menghadapi ASAS 1!";
+  } else if (finalScore >= 78) {
+    predicate = "Predikat: Baik (B) — Sudah melampaui KKTP, tetap pelajari kembali beberapa indikator yang masih keliru.";
+  } else if (finalScore >= 65) {
+    predicate = "Predikat: Cukup (C) — Perlu latihan tambahan pada pemahaman bacaan mendalam dan struktur kebahasaan.";
+  } else {
+    predicate = "Predikat: Perlu Bimbingan (D) — Baca kembali kunci jawaban dan pembahasan pada setiap soal di bawah ini.";
+  }
+  document.getElementById("summary-predicate").textContent = predicate;
+
+  // Render kartu per bab
+  const chapterContainer = document.getElementById("chapter-breakdown");
+  chapterContainer.innerHTML = Object.entries(chapterStats)
+    .map(([babName, st]) => {
+      const pct = Math.round((st.points / st.total) * 100);
+      return `
+        <div class="bg-slate-50 border border-slate-300 rounded-xl p-4">
+          <div class="text-xs font-bold text-blue-900 uppercase mb-1">${babName}</div>
+          <div class="text-2xl font-extrabold text-slate-900">${pct}% <span class="text-sm font-medium text-slate-600">(${st.perfect}/${st.total} soal tepat)</span></div>
+          <div class="w-full bg-slate-200 h-2.5 rounded-full mt-2 overflow-hidden">
+            <div class="bg-blue-800 h-2.5 rounded-full" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  // Render daftar indikator dikuasai vs perlu dipelajari
+  document.getElementById("mastered-list").innerHTML =
+    masteredIndicators.length > 0
+      ? masteredIndicators.map((item) => `<li>${item}</li>`).join("")
+      : "<li>Belum ada indikator yang terjawab tepat. Silakan pelajari pembahasan tiap nomor.</li>";
+
+  document.getElementById("review-list").innerHTML =
+    reviewIndicators.length > 0
+      ? reviewIndicators.map((item) => `<li>${item}</li>`).join("")
+      : "<li>Luar biasa! Seluruh 50 indikator kisi-kisi telah Anda kuasai dengan sempurna.</li>";
+
+  const summaryPanel = document.getElementById("summary-panel");
+  summaryPanel.classList.remove("hidden");
+  summaryPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+  showToast(`Koreksi selesai! Nilai akhir Anda: ${finalScore} / 100`);
+}
+
+/**
+ * Modal Konfirmasi Reset (tanpa window.confirm)
+ */
+function openResetModal() {
+  document.getElementById("reset-modal").classList.add("open");
+}
+
+function closeResetModal() {
+  document.getElementById("reset-modal").classList.remove("open");
+}
+
+function confirmResetAll() {
+  Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+  Object.keys(singleGraded).forEach((k) => delete singleGraded[k]);
+  isAllGraded = false;
+
+  document.getElementById("summary-panel").classList.add("hidden");
+  renderAllQuestions();
+  renderNavGrid();
+  updateProgressBadge();
+  closeResetModal();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast("Seluruh jawaban dan hasil koreksi telah direset.");
+}
+
+function showToast(msg) {
+  const toast = document.getElementById("toast-box");
+  toast.textContent = msg;
+  toast.classList.remove("hidden");
+  setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 3600);
+}
+</script>
+</body>
+</html>
